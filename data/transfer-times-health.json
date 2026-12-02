@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "changed": false,
-  "checkedAt": "2026-12-01T10:02:38.876Z",
+  "changed": true,
+  "checkedAt": "2026-12-02T09:02:59.036Z",
   "sources": [
     {
       "id": "fm-directory",
@@ -9,10 +9,17 @@
       "status": "ok",
       "tableCount": 4,
       "observedRoutes": 134,
-      "verifiedRoutes": 86
+      "verifiedRoutes": 87
     }
   ],
-  "changes": [],
+  "changes": [
+    {
+      "bank": "CHASE",
+      "code": "CX",
+      "before": null,
+      "after": "INSTANT"
+    }
+  ],
   "verified": [
     {
       "bank": "AMEX",
@@ -112,6 +119,11 @@
     {
       "bank": "CHASE",
       "code": "BA",
+      "time": "INSTANT"
+    },
+    {
+      "bank": "CHASE",
+      "code": "CX",
       "time": "INSTANT"
     },
     {
@@ -469,13 +481,6 @@
       "reason": "unknown"
     },
     {
-      "bank": "CHASE",
-      "code": "CX",
-      "cell": "1 to 1 (Unknown)",
-      "time": null,
-      "reason": "unknown"
-    },
-    {
       "bank": "ROVE",
       "code": "CX",
       "cell": "1 to 1 (Unknown)",
@@ -671,8 +676,8 @@
     "verifiedKnown": 86,
     "removedKnown": 0,
     "retainedKnown": 0,
-    "verifiedTotal": 86,
-    "storedTotal": 86,
+    "verifiedTotal": 87,
+    "storedTotal": 87,
     "byBank": {
       "AMEX": {
         "knownBefore": 16,
@@ -687,7 +692,7 @@
         "verifiedKnown": 10,
         "retainedKnown": 0,
         "removedKnown": 0,
-        "verifiedTotal": 10,
+        "verifiedTotal": 11,
         "status": "ok"
       },
       "CITI": {
@@ -733,5 +738,5 @@
     }
   },
   "dryRun": false,
-  "written": false
+  "written": true
 }
