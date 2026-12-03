@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "changed": true,
-  "checkedAt": "2026-12-03T09:01:53.241Z",
+  "changed": false,
+  "checkedAt": "2026-12-03T10:02:45.678Z",
   "sources": [
     {
       "id": "fm-directory",
@@ -731,5 +731,5 @@
     }
   },
   "dryRun": false,
-  "written": true
+  "written": false
 }
