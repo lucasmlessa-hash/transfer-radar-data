@@ -640,7 +640,7 @@
       "code": "CM",
       "pct": 30,
       "firstSeen": "2026-11-02",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-31",
       "startDate": "2026-11-02",
       "startKnownAt": "2026-11-02",
@@ -703,7 +703,7 @@
       "code": "QR",
       "pct": 15,
       "firstSeen": "2026-11-15",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-14",
       "startDate": "2026-11-15",
       "startKnownAt": "2026-11-15",
@@ -734,7 +734,7 @@
       "code": "AV",
       "pct": 10,
       "firstSeen": "2026-11-16",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-16",
       "startDate": "2026-11-16",
       "startKnownAt": "2026-11-16",
@@ -750,7 +750,7 @@
       "code": "VS",
       "pct": 40,
       "firstSeen": "2026-11-17",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-30",
       "startDate": "2026-11-17",
       "startKnownAt": "2026-11-17",
@@ -909,7 +909,7 @@
       "code": "AD",
       "pct": 100,
       "firstSeen": "2026-12-02",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-04",
       "startDate": "2026-12-02",
       "startKnownAt": "2026-12-02",
@@ -925,13 +925,26 @@
       "code": "CM",
       "pct": 55,
       "firstSeen": "2026-12-02",
-      "lastSeen": "2026-12-02",
+      "lastSeen": "2026-12-03",
       "endDate": "2026-12-31",
       "startDate": "2026-11-26",
       "startKnownAt": "2026-12-02",
       "pred": {
         "p2": 0.52,
         "w1": 0.065,
+        "asOf": "2026-12-02"
+      }
+    },
+    {
+      "id": "amex-accor",
+      "bank": "AMEX",
+      "code": "ACCOR",
+      "pct": 30,
+      "firstSeen": "2026-12-03",
+      "lastSeen": "2026-12-03",
+      "endDate": "2026-12-13",
+      "pred": {
+        "absent": true,
         "asOf": "2026-12-02"
       }
     }
