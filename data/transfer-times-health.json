@@ -1,7 +1,7 @@
 {
   "ok": true,
   "changed": true,
-  "checkedAt": "2026-12-02T09:02:59.036Z",
+  "checkedAt": "2026-12-03T09:01:53.241Z",
   "sources": [
     {
       "id": "fm-directory",
@@ -12,14 +12,7 @@
       "verifiedRoutes": 87
     }
   ],
-  "changes": [
-    {
-      "bank": "CHASE",
-      "code": "CX",
-      "before": null,
-      "after": "INSTANT"
-    }
-  ],
+  "changes": [],
   "verified": [
     {
       "bank": "AMEX",
@@ -672,8 +665,8 @@
   ],
   "conflicts": [],
   "coverage": {
-    "knownBefore": 86,
-    "verifiedKnown": 86,
+    "knownBefore": 87,
+    "verifiedKnown": 87,
     "removedKnown": 0,
     "retainedKnown": 0,
     "verifiedTotal": 87,
@@ -688,8 +681,8 @@
         "status": "ok"
       },
       "CHASE": {
-        "knownBefore": 10,
-        "verifiedKnown": 10,
+        "knownBefore": 11,
+        "verifiedKnown": 11,
         "retainedKnown": 0,
         "removedKnown": 0,
         "verifiedTotal": 11,
