@@ -153,8 +153,8 @@
     "CX": 1.225,
     "NH": 1.366667,
     "G3": 0.37,
-    "LA": 0.481584,
-    "AD": 0.303219,
+    "LA": 0.474233,
+    "AD": 0.298591,
     "BR": 1.4,
     "QF": 1.25,
     "JL": 1.3,
@@ -170,7 +170,7 @@
     "EY": 1.233333,
     "IB": 1.25,
     "CM": 1.3,
-    "TP": 0.578365,
+    "TP": 0.575642,
     "F9": 1.125,
     "WN": 1.275,
     "DL": 1.175,
@@ -187,7 +187,7 @@
     "AF": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -196,7 +196,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -204,15 +204,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.45,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -220,7 +220,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -228,7 +228,7 @@
     "AV": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -237,7 +237,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -245,15 +245,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.4,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.65,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -261,7 +261,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -269,7 +269,7 @@
     "VS": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -278,7 +278,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.5,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -286,15 +286,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.4,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.5,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -302,7 +302,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -310,7 +310,7 @@
     "BA": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -319,7 +319,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -327,15 +327,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -343,7 +343,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -351,7 +351,7 @@
     "CX": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -360,7 +360,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -368,15 +368,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -384,7 +384,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -392,7 +392,7 @@
     "QF": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -401,7 +401,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -409,15 +409,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -425,7 +425,7 @@
     "LH": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -434,7 +434,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -442,15 +442,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "Upgraded Points",
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -458,7 +458,7 @@
     "AS": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -467,7 +467,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.5,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -475,15 +475,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.55,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.6,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -491,7 +491,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.6,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -499,7 +499,7 @@
     "AA": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -508,7 +508,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.4,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -516,15 +516,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.45,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.45,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -532,7 +532,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -540,7 +540,7 @@
     "AC": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -549,7 +549,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.4,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -557,15 +557,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.45,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -573,7 +573,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.5,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -581,7 +581,7 @@
     "QR": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -590,7 +590,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -598,15 +598,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -614,7 +614,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -622,7 +622,7 @@
     "EI": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -631,7 +631,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -639,15 +639,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -655,18 +655,18 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
     },
     "G3": {
       "currency": "BRL",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "sourceCurrency": "BRL",
       "sourceValue": 0.021,
-      "fxRate": 5.6065,
-      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 21 to 27 per 1,000 Smiles miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6065 BRL per USD on 2026-12-03 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
+      "fxRate": 5.6934,
+      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 21 to 27 per 1,000 Smiles miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6934 BRL per USD on 2026-12-04 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
       "method": "editorial-mean",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "estimate": true,
@@ -676,57 +676,57 @@
           "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
           "value": 0.37,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2026-12-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2026-12-09"
         }
       ]
     },
     "LA": {
       "currency": "BRL",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "sourceCurrency": "BRL",
       "sourceValue": 0.027,
-      "fxRate": 5.6065,
-      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 27 to 33 per 1,000 miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6065 BRL per USD on 2026-12-03 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
+      "fxRate": 5.6934,
+      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 27 to 33 per 1,000 miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6934 BRL per USD on 2026-12-04 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
       "method": "editorial-mean",
       "estimate": true,
       "sources": [
         {
           "name": "MilhasBot",
           "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-          "value": 0.481584,
+          "value": 0.474233,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2026-12-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2026-12-09"
         }
       ]
     },
     "AD": {
       "currency": "BRL",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "sourceCurrency": "BRL",
       "sourceValue": 0.017,
-      "fxRate": 5.6065,
-      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 17 to 21 per 1,000 miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6065 BRL per USD on 2026-12-03 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
+      "fxRate": 5.6934,
+      "note": "Lower bound of MilhasBot's 2026-12 airfare redemption range of BRL 17 to 21 per 1,000 miles. Converted to US cents per mile at Banco Central do Brasil's selling USD/BRL PTAX of 5.6934 BRL per USD on 2026-12-04 (https://dadosabertos.bcb.gov.br/dataset/dolar-americano-usd-todos-os-boletins-diarios).",
       "method": "editorial-mean",
       "estimate": true,
       "sources": [
         {
           "name": "MilhasBot",
           "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-          "value": 0.303219,
+          "value": 0.298591,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2026-12-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2026-12-09"
         }
       ]
     },
     "AM": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -735,15 +735,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.8,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 0.8,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -751,7 +751,7 @@
     "NH": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -760,15 +760,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.4,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -776,7 +776,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -784,7 +784,7 @@
     "BR": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -793,15 +793,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.4,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "JL": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -810,15 +810,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "Upgraded Points",
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -826,7 +826,7 @@
     "TK": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -835,15 +835,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.1,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -851,7 +851,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -859,7 +859,7 @@
     "EK": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -868,15 +868,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -884,7 +884,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.1,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -892,7 +892,7 @@
     "SQ": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -901,15 +901,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -917,7 +917,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -925,7 +925,7 @@
     "UA": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -934,7 +934,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -942,15 +942,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.25,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.2,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -958,7 +958,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.2,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -966,7 +966,7 @@
     "B6": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -975,7 +975,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -983,15 +983,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -999,7 +999,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1007,7 +1007,7 @@
     "EY": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1016,15 +1016,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.1,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1032,7 +1032,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.4,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1040,7 +1040,7 @@
     "IB": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -1049,7 +1049,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -1057,15 +1057,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1073,7 +1073,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1098,32 +1098,32 @@
     "TP": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "estimate": true,
       "sources": [
         {
           "name": "MilhasBot",
           "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-          "value": 0.356729,
+          "value": 0.351284,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2026-12-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2026-12-09"
         },
         {
           "name": "Points Frog",
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.8,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "F9": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -1132,7 +1132,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -1140,15 +1140,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.1,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1156,7 +1156,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.1,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1164,7 +1164,7 @@
     "WN": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -1173,7 +1173,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.3,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -1181,15 +1181,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.25,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1197,7 +1197,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.3,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1205,7 +1205,7 @@
     "DL": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -1214,7 +1214,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -1222,15 +1222,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.2,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.2,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1238,7 +1238,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.2,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1246,7 +1246,7 @@
     "AY": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "estimate": true,
       "sources": [
@@ -1255,7 +1255,7 @@
           "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
           "value": 1.1,
           "asOf": "2026-10-08",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-06"
         },
         {
@@ -1263,15 +1263,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.3,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         },
         {
           "name": "The Points Guy",
           "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
           "value": 1.35,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         },
         {
@@ -1279,7 +1279,7 @@
           "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
           "value": 1.25,
           "asOf": "2026-12-01",
-          "checkedOn": "2026-12-04",
+          "checkedOn": "2026-12-05",
           "validUntil": "2027-01-05"
         }
       ]
@@ -1287,7 +1287,7 @@
     "SK": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1296,15 +1296,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1.1,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "VN": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1313,15 +1313,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.5,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "MH": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1330,15 +1330,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.7,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "TG": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1347,15 +1347,15 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 1,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
     "AI": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1364,8 +1364,8 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.6,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     },
@@ -1384,7 +1384,7 @@
     "HU": {
       "currency": "USD",
       "method": "editorial-mean",
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "estimate": true,
       "sources": [
@@ -1393,8 +1393,8 @@
           "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
           "value": 0.5,
           "asOf": "2026-10-13",
-          "checkedOn": "2026-12-04",
-          "validUntil": "2027-01-08"
+          "checkedOn": "2026-12-05",
+          "validUntil": "2027-01-09"
         }
       ]
     }
@@ -2301,22 +2301,22 @@
   },
   "ratioProvenance": {
     "MAR": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.marriott.com/loyalty/redeem/travel/points-to-miles.mi",
       "note": "8/8 registered transfer base ratios verified automatically in the official source. Threshold and promotional bonuses are excluded; this check does not certify untracked partners."
     },
     "WYN": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.wyndhamhotels.com/WHGServices/loyalty/V4/member/partners",
       "note": "2/2 registered transfer base ratios verified automatically in the official source. Threshold and promotional bonuses are excluded; this check does not certify untracked partners."
     },
     "CHO": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.choicehotels.com/en-uk/choice-privileges/rewards-exchange",
       "note": "2/2 registered transfer base ratios verified automatically in the official source. Threshold and promotional bonuses are excluded; this check does not certify untracked partners."
     },
     "CITI": {
-      "asOf": "2026-12-04",
+      "asOf": "2026-12-05",
       "source": "https://www.thankyou.com/partnerProgramsListing.htm",
       "note": "Diretório oficial dos EUA. As taxas por grupo de cartões foram conferidas nas fichas públicas de todos os parceiros."
     },
@@ -2330,449 +2330,449 @@
     "AMEX": {
       "EI": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AC": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "NH": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AV": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "IB": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AM": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "DL": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "B6": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "SQ": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "CHASE": {
       "EI": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AC": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "IB": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "UA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "B6": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "SQ": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "WN": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "CITI": {
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AV": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EY": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "B6": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "SQ": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "TG": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "TK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "ACCOR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "C1": {
       "AC": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AV": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "JL": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AM": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EY": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AY": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "B6": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "SQ": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "TK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "ACCOR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "BILT": {
       "EI": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AC": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AV": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "IB": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "JL": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "QR": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "UA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "EK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "WN": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "TK": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "WF": {
       "EI": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AV": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "BA": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "CX": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "IB": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "B6": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "VS": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     },
     "ROVE": {
       "AF": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "JL": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "AI": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       },
       "LH": {
         "source": "https://frequentmiler.com/transfer-partner-master-list/",
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-05",
         "estimate": true
       }
     }
