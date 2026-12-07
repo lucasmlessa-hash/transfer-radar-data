@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-07T09:01:28.191Z",
-  "verified": 30,
+  "checkedAt": "2026-12-07T10:01:29.953Z",
+  "verified": 37,
   "changed": true,
   "written": true,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -63,7 +63,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -129,7 +129,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -195,7 +195,7 @@
     },
     "omaat": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -258,48 +258,59 @@
       "missingCodes": []
     },
     "points-frog-copa": {
-      "status": "failed",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "status": "degraded",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
         {
           "attempt": 1,
-          "status": "failed",
+          "status": "degraded",
           "verifiedCodes": [],
           "missingCodes": [
             "CM"
           ],
-          "error": "HTTP 502"
+          "htmlCapture": {
+            "file": "points-frog-copa-attempt1.html",
+            "bytes": 230897,
+            "truncated": false
+          }
         },
         {
           "attempt": 2,
-          "status": "failed",
+          "status": "degraded",
           "verifiedCodes": [],
           "missingCodes": [
             "CM"
           ],
-          "error": "HTTP 502"
+          "htmlCapture": {
+            "file": "points-frog-copa-attempt2.html",
+            "bytes": 230897,
+            "truncated": false
+          }
         },
         {
           "attempt": 3,
-          "status": "failed",
+          "status": "degraded",
           "verifiedCodes": [],
           "missingCodes": [
             "CM"
           ],
-          "error": "HTTP 502"
+          "htmlCapture": {
+            "file": "points-frog-copa-attempt3.html",
+            "bytes": 230897,
+            "truncated": false
+          }
         }
       ],
       "verifiedCodes": [],
       "missingCodes": [
         "CM"
-      ],
-      "error": "HTTP 502"
+      ]
     },
     "milhasbot-smiles": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "selectedAttempt": 1,
       "attempts": [
@@ -317,7 +328,7 @@
       ],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-07T09:01:28.191Z",
+        "checkedAt": "2026-12-07T10:01:29.953Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
           "month": "2026-12",
@@ -336,7 +347,7 @@
     },
     "milhasbot-br": {
       "status": "ok",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "selectedAttempt": 1,
       "attempts": [
@@ -358,7 +369,7 @@
       ],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-07T09:01:28.191Z",
+        "checkedAt": "2026-12-07T10:01:29.953Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/",
           "month": "2026-12",
@@ -387,7 +398,7 @@
     },
     "accor-ecb": {
       "status": "failed",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 3,
       "attempts": [
@@ -426,16 +437,15 @@
       "error": "ECB: unreadable or future dataset validity date"
     },
     "points-frog-airlines": {
-      "status": "failed",
-      "checkedAt": "2026-12-07T09:01:28.191Z",
+      "status": "ok",
+      "checkedAt": "2026-12-07T10:01:29.953Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
-      "selectedAttempt": 3,
+      "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
-          "status": "failed",
-          "verifiedCodes": [],
-          "missingCodes": [
+          "status": "ok",
+          "verifiedCodes": [
             "AS",
             "AC",
             "AA",
@@ -467,87 +477,10 @@
             "HU",
             "VN"
           ],
-          "error": "HTTP 502"
-        },
-        {
-          "attempt": 2,
-          "status": "failed",
-          "verifiedCodes": [],
-          "missingCodes": [
-            "AS",
-            "AC",
-            "AA",
-            "NH",
-            "AV",
-            "BR",
-            "VS",
-            "AF",
-            "JL",
-            "B6",
-            "LH",
-            "SQ",
-            "BA",
-            "WN",
-            "UA",
-            "CX",
-            "DL",
-            "EK",
-            "EY",
-            "QF",
-            "TK",
-            "F9",
-            "SK",
-            "TG",
-            "AM",
-            "TP",
-            "MH",
-            "AI",
-            "HU",
-            "VN"
-          ],
-          "error": "HTTP 502"
-        },
-        {
-          "attempt": 3,
-          "status": "failed",
-          "verifiedCodes": [],
-          "missingCodes": [
-            "AS",
-            "AC",
-            "AA",
-            "NH",
-            "AV",
-            "BR",
-            "VS",
-            "AF",
-            "JL",
-            "B6",
-            "LH",
-            "SQ",
-            "BA",
-            "WN",
-            "UA",
-            "CX",
-            "DL",
-            "EK",
-            "EY",
-            "QF",
-            "TK",
-            "F9",
-            "SK",
-            "TG",
-            "AM",
-            "TP",
-            "MH",
-            "AI",
-            "HU",
-            "VN"
-          ],
-          "error": "HTTP 502"
+          "missingCodes": []
         }
       ],
-      "verifiedCodes": [],
-      "missingCodes": [
+      "verifiedCodes": [
         "AS",
         "AC",
         "AA",
@@ -579,14 +512,14 @@
         "HU",
         "VN"
       ],
-      "error": "HTTP 502"
+      "missingCodes": []
     }
   },
   "changes": [],
   "failures": [
     {
       "source": "points-frog-copa",
-      "error": "HTTP 502",
+      "error": "Missing or unreadable valuation cells",
       "missingCodes": [
         "CM"
       ]
@@ -596,42 +529,6 @@
       "error": "ECB: unreadable or future dataset validity date",
       "missingCodes": [
         "ACCOR"
-      ]
-    },
-    {
-      "source": "points-frog-airlines",
-      "error": "HTTP 502",
-      "missingCodes": [
-        "AS",
-        "AC",
-        "AA",
-        "NH",
-        "AV",
-        "BR",
-        "VS",
-        "AF",
-        "JL",
-        "B6",
-        "LH",
-        "SQ",
-        "BA",
-        "WN",
-        "UA",
-        "CX",
-        "DL",
-        "EK",
-        "EY",
-        "QF",
-        "TK",
-        "F9",
-        "SK",
-        "TG",
-        "AM",
-        "TP",
-        "MH",
-        "AI",
-        "HU",
-        "VN"
       ]
     }
   ]
