@@ -28,7 +28,7 @@ export function isCurrentFixingDate(date, now) {
   return ageDays >= 0 && ageDays <= MAX_FX_AGE_DAYS;
 }
 
-function latestFixing(body, now, previousMeta) {
+function latestFixing(body, now, previousMeta, receivedAtMs) {
   const data = JSON.parse(body);
   const dimensions = data.structure?.dimensions;
   const expected = Object.entries(SERIES);
@@ -56,7 +56,11 @@ function latestFixing(body, now, previousMeta) {
   const date = periods.values[0].id;
   if (!isCurrentFixingDate(date, now)) throw new Error(`invalid, future or stale fixing date: ${date}`);
   const validFrom = Date.parse(data.dataSets[0].validFrom);
-  if (!Number.isFinite(validFrom) || validFrom > now.getTime()) throw new Error('unreadable or future dataset validity date');
+  // The ECB may generate dataset metadata while this request is in flight.
+  // Keep the run clock for the observation date, but check metadata at receipt.
+  if (!Number.isFinite(validFrom) || !Number.isFinite(receivedAtMs) || validFrom > receivedAtMs) {
+    throw new Error('unreadable or future dataset validity date');
+  }
   // The legacy editorial asOf is a review day, not the date of an ECB fixing.
   if (previousMeta?.method === 'official-fx' && date < previousMeta.asOf) {
     throw new Error(`fixing ${date} predates stored fixing ${previousMeta.asOf}`);
@@ -73,10 +77,10 @@ async function readSource(name, url, fetchImpl, parse) {
   }
 }
 
-async function collect({ fetchImpl = fetch, now = new Date(), previousMeta } = {}) {
+async function collect({ fetchImpl = fetch, now = new Date(), previousMeta, receivedAtMs = Date.now } = {}) {
   const [redemption, fx] = await Promise.all([
     readSource('ALL Accor', ACCOR_URL, fetchImpl, stayDiscount),
-    readSource('ECB', ECB_URL, fetchImpl, body => latestFixing(body, now, previousMeta)),
+    readSource('ECB', ECB_URL, fetchImpl, body => latestFixing(body, now, previousMeta, receivedAtMs())),
   ]);
   const sourceValue = redemption.euros / redemption.points;
   const value = Number((sourceValue * 100 * fx.usdPerEur).toFixed(6));
