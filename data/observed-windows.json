@@ -939,13 +939,29 @@
       "id": "amex-accor",
       "bank": "AMEX",
       "code": "ACCOR",
-      "pct": 30,
+      "pct": 40,
       "firstSeen": "2026-12-03",
       "lastSeen": "2026-12-09",
       "endDate": "2026-12-13",
       "pred": {
         "absent": true,
         "asOf": "2026-12-02"
+      }
+    },
+    {
+      "id": "liv-g3",
+      "bank": "LIV",
+      "code": "G3",
+      "pct": 80,
+      "firstSeen": "2026-12-09",
+      "lastSeen": "2026-12-09",
+      "endDate": "2026-12-10",
+      "startDate": "2026-12-09",
+      "startKnownAt": "2026-12-09",
+      "pred": {
+        "p2": 0.95,
+        "w1": 0.084,
+        "asOf": "2026-12-09"
       }
     }
   ]
