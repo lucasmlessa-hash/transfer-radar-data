@@ -17,14 +17,14 @@ function fixing(day = '2026-11-25', usd = 1.0935) {
   return data;
 }
 
-function collect({ page = html, rates = fixing(), asOf = now, previousMeta, unavailable } = {}) {
+function collect({ page = html, rates = fixing(), asOf = now, previousMeta, unavailable, receivedAtMs = () => asOf.getTime() } = {}) {
   const fetchImpl = async url => {
     if (url === unavailable) return new Response('', { status: 503 });
     if (url === ACCOR_VALUATION_SOURCE.url) return new Response(page);
     assert.equal(url, api);
     return Response.json(rates);
   };
-  return ACCOR_VALUATION_SOURCE.collect({ fetchImpl, now: asOf, previousMeta });
+  return ACCOR_VALUATION_SOURCE.collect({ fetchImpl, now: asOf, previousMeta, receivedAtMs });
 }
 
 test('combines the official stay redemption with USD per EUR, preserving conversion precision and sources', async () => {
@@ -75,6 +75,40 @@ test('a same-day fixing is only available once the dataset is valid', async () =
   await assert.rejects(collect({ rates, asOf: new Date('2026-11-26T15:00:17.014Z') }), /ECB/);
   const published = await collect({ rates, asOf: new Date('2026-11-26T15:00:17.015Z') });
   assert.equal(published.meta.ACCOR.asOf, '2026-11-26');
+});
+
+test('accepts a dataset generated while its request was in flight', async () => {
+  const rates = fixing('2026-12-04', 1.0801);
+  const started = new Date('2026-12-06T11:04:36.212Z');
+  rates.dataSets[0].validFrom = '2026-12-06T11:04:42.369Z';
+  const receivedAtMs = () => Date.parse('2026-12-06T11:04:42.543Z');
+  const result = await collect({ rates, asOf: started, receivedAtMs });
+  assert.equal(result.values.ACCOR, 2.1602);
+  assert.equal(result.meta.ACCOR.asOf, '2026-12-04');
+  assert.equal(result.evidence.checkedAt, started.toISOString());
+});
+
+test('still rejects dataset metadata that is invalid or newer than receipt', async () => {
+  const rates = fixing('2026-12-04');
+  const asOf = new Date('2026-12-06T11:04:36.212Z');
+  const receivedAtMs = () => Date.parse('2026-12-06T11:04:42.543Z');
+  for (const stamp of ['2026-12-06T11:04:42.544Z', 'not-a-date', undefined]) {
+    rates.dataSets[0].validFrom = stamp;
+    await assert.rejects(collect({ rates, asOf, receivedAtMs }), /unreadable or future dataset validity/);
+  }
+});
+
+test('keeps the observation date tied to the run when receipt crosses Berlin midnight', async () => {
+  const asOf = new Date('2026-11-25T22:59:59.900Z');
+  const receivedAtMs = () => Date.parse('2026-11-25T23:00:00.100Z');
+  const stamp = '2026-11-25T23:00:00.050Z';
+  const sameDay = fixing('2026-11-25');
+  sameDay.dataSets[0].validFrom = stamp;
+  const accepted = await collect({ rates: sameDay, asOf, receivedAtMs });
+  assert.equal(accepted.meta.ACCOR.asOf, '2026-11-25');
+  const tomorrow = fixing('2026-11-26');
+  tomorrow.dataSets[0].validFrom = stamp;
+  await assert.rejects(collect({ rates: tomorrow, asOf, receivedAtMs }), /future or stale fixing date/);
 });
 
 test('refuses rates with malformed values, missing observations or unexpected series and status', async () => {
