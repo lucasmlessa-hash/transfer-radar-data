@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-10T10:01:16.967Z",
-  "verified": 38,
-  "changed": false,
-  "written": false,
+  "checkedAt": "2026-12-11T09:01:18.306Z",
+  "verified": 35,
+  "changed": true,
+  "written": true,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -63,7 +63,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -129,7 +129,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -195,7 +195,7 @@
     },
     "omaat": {
       "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -259,7 +259,7 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
@@ -272,7 +272,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 231745,
+            "bytes": 234656,
             "truncated": false
           }
         },
@@ -285,7 +285,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt2.html",
-            "bytes": 231745,
+            "bytes": 234653,
             "truncated": false
           }
         },
@@ -298,7 +298,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt3.html",
-            "bytes": 231745,
+            "bytes": 234653,
             "truncated": false
           }
         }
@@ -309,110 +309,101 @@
       ]
     },
     "milhasbot-smiles": {
-      "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "status": "failed",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
-      "selectedAttempt": 1,
-      "attempts": [
-        {
-          "attempt": 1,
-          "status": "ok",
-          "verifiedCodes": [
-            "G3"
-          ],
-          "missingCodes": []
-        }
-      ],
-      "verifiedCodes": [
-        "G3"
-      ],
-      "missingCodes": [],
-      "evidence": {
-        "checkedAt": "2026-12-10T10:01:16.967Z",
-        "editorial": {
-          "url": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
-          "month": "2026-12",
-          "rangeBrlPer1000": [
-            21,
-            27
-          ]
-        },
-        "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-05-2026%27&%40dataFinalCotacao=%2712-10-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-09",
-          "timestampBrasilia": "2026-12-09 13:04:38.045005",
-          "brlPerUsd": 5.6853
-        }
-      }
-    },
-    "milhasbot-br": {
-      "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
-      "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-      "selectedAttempt": 1,
-      "attempts": [
-        {
-          "attempt": 1,
-          "status": "ok",
-          "verifiedCodes": [
-            "LA",
-            "TP",
-            "AD"
-          ],
-          "missingCodes": []
-        }
-      ],
-      "verifiedCodes": [
-        "LA",
-        "TP",
-        "AD"
-      ],
-      "missingCodes": [],
-      "evidence": {
-        "checkedAt": "2026-12-10T10:01:16.967Z",
-        "editorial": {
-          "url": "https://www.milhasbot.com.br/valores-do-milheiro/",
-          "month": "2026-12",
-          "rangesBrlPer1000": {
-            "LA": [
-              27,
-              33
-            ],
-            "TP": [
-              20,
-              26
-            ],
-            "AD": [
-              17,
-              21
-            ]
-          }
-        },
-        "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-05-2026%27&%40dataFinalCotacao=%2712-10-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-09",
-          "timestampBrasilia": "2026-12-09 13:04:38.045005",
-          "brlPerUsd": 5.6853
-        }
-      }
-    },
-    "accor-ecb": {
-      "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
-      "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
-      "selectedAttempt": 2,
+      "selectedAttempt": 3,
       "attempts": [
         {
           "attempt": 1,
           "status": "failed",
           "verifiedCodes": [],
           "missingCodes": [
-            "ACCOR"
+            "G3"
           ],
-          "error": "ECB: The operation was aborted due to timeout"
+          "error": "MilhasBot: fetch failed"
         },
         {
           "attempt": 2,
+          "status": "failed",
+          "verifiedCodes": [],
+          "missingCodes": [
+            "G3"
+          ],
+          "error": "MilhasBot: fetch failed"
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "verifiedCodes": [],
+          "missingCodes": [
+            "G3"
+          ],
+          "error": "MilhasBot: fetch failed"
+        }
+      ],
+      "verifiedCodes": [],
+      "missingCodes": [
+        "G3"
+      ],
+      "error": "MilhasBot: fetch failed"
+    },
+    "milhasbot-br": {
+      "status": "failed",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
+      "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
+      "selectedAttempt": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "status": "failed",
+          "verifiedCodes": [],
+          "missingCodes": [
+            "LA",
+            "AD",
+            "TP"
+          ],
+          "error": "MilhasBot: fetch failed"
+        },
+        {
+          "attempt": 2,
+          "status": "failed",
+          "verifiedCodes": [],
+          "missingCodes": [
+            "LA",
+            "AD",
+            "TP"
+          ],
+          "error": "MilhasBot: fetch failed"
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "verifiedCodes": [],
+          "missingCodes": [
+            "LA",
+            "AD",
+            "TP"
+          ],
+          "error": "MilhasBot: fetch failed"
+        }
+      ],
+      "verifiedCodes": [],
+      "missingCodes": [
+        "LA",
+        "AD",
+        "TP"
+      ],
+      "error": "MilhasBot: fetch failed"
+    },
+    "accor-ecb": {
+      "status": "ok",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
+      "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
+      "selectedAttempt": 1,
+      "attempts": [
+        {
+          "attempt": 1,
           "status": "ok",
           "verifiedCodes": [
             "ACCOR"
@@ -425,7 +416,7 @@
       ],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-10T10:01:16.967Z",
+        "checkedAt": "2026-12-11T09:01:18.306Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -433,14 +424,14 @@
         },
         "fx": {
           "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=jsondata&lastNObservations=1",
-          "date": "2026-12-09",
-          "usdPerEur": 1.088
+          "date": "2026-12-10",
+          "usdPerEur": 1.0855
         }
       }
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-10T10:01:16.967Z",
+      "checkedAt": "2026-12-11T09:01:18.306Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
@@ -517,13 +508,35 @@
       "missingCodes": []
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "code": "ACCOR",
+      "before": 2.176,
+      "after": 2.171
+    }
+  ],
   "failures": [
     {
       "source": "points-frog-copa",
       "error": "Missing or unreadable valuation cells",
       "missingCodes": [
         "CM"
+      ]
+    },
+    {
+      "source": "milhasbot-smiles",
+      "error": "MilhasBot: fetch failed",
+      "missingCodes": [
+        "G3"
+      ]
+    },
+    {
+      "source": "milhasbot-br",
+      "error": "MilhasBot: fetch failed",
+      "missingCodes": [
+        "LA",
+        "AD",
+        "TP"
       ]
     }
   ]
