@@ -173,6 +173,32 @@ export function updateLedger(windows, activeRoutes, observationDay, prevFeed = n
 // when sane, else the last day we actually saw it running.
 const endOf = (w) => (w.endDate && w.endDate >= w.firstSeen) ? w.endDate : w.lastSeen;
 
+// Earlier collectors sometimes opened a second observation on extension.
+// Collapse only proven identities for the current history, keeping the
+// underlying observations (including their forecast stamps) immutable.
+function historyPeriods(windows) {
+  const periods = [];
+  const byStart = new Map();
+  for (const w of windows) {
+    const end = endOf(w);
+    if (excludedCampaign(w.id, end, w.pct)) continue;
+    const confirmed = !w.startDateConflict && validIsoDay(w.startDate) && validIsoDay(w.startKnownAt)
+      && validIsoDay(w.endDate) && w.startDate <= w.firstSeen && w.firstSeen <= w.startKnownAt
+      && w.startKnownAt <= w.lastSeen && w.startKnownAt <= w.endDate;
+    const key = confirmed ? w.id + '|' + w.startDate : null;
+    const prior = byStart.get(key);
+    if (prior) {
+      if (end > prior.end) prior.end = end;
+      prior.pct = Math.max(prior.pct, w.pct);
+    } else {
+      const row = { id:w.id, bank:w.bank, code:w.code, pct:w.pct, start:confirmed ? w.startDate : w.firstSeen, end };
+      periods.push(row);
+      if (confirmed) byStart.set(key,row);
+    }
+  }
+  return periods;
+}
+
 /**
  * Ledger windows as RawWindow rows for recordHistory(), minus any window the
  * FM archive already covers — FM archives a window days after it expires, so
@@ -197,21 +223,19 @@ export function toRawWindows(windows, fmRaw = []) {
   }
   const mdy = (iso) => { const [y, m, d] = iso.split('-'); return `${Number(m)}/${Number(d)}/${y}`; };
   const out = [];
-  for (const w of windows) {
-    const end = endOf(w);
-    if (excludedCampaign(w.id, end, w.pct)) continue;
-    const covered = (fmById.get(w.id) ?? []).some((f) => !(end < f.start || w.firstSeen > f.end));
+  for (const w of historyPeriods(windows)) {
+    const covered = (fmById.get(w.id) ?? []).some((f) => !(w.end < f.start || w.start > f.end));
     if (covered) continue;
     // bank/code round-trip through the resolvers by construction (codes are
     // their own aliases) — asserted in test/observed.test.mjs so an alias
     // refactor can't silently drop every observed window.
-    out.push({ bankName: w.bank, partnerName: w.code, pct: w.pct, startDateRaw: mdy(w.firstSeen), endDateRaw: mdy(end) });
+    out.push({ bankName: w.bank, partnerName: w.code, pct: w.pct, startDateRaw: mdy(w.start), endDateRaw: mdy(w.end) });
   }
   return out;
 }
 
 // A first sighting establishes that an offer exists, not when it began.
-// Keep the legacy overlap archive intact; only explicit starts feed recurrence.
+// Process one row at a time to keep each extension's own knowledge date.
 export function toRecurrenceWindows(windows, fmRaw = []) {
   return windows.filter(w => validIsoDay(w.startDate) && validIsoDay(w.endDate)
     && w.startDate <= w.endDate && !w.startDateConflict && validIsoDay(w.startKnownAt))

@@ -13,6 +13,7 @@ import { liveloPartnerUrls } from '../src/sources/br-ratios.mjs';
 import { invalidCampaignDates, normalize } from '../src/normalize.mjs';
 import { fetchPage } from '../src/fetch-page.mjs';
 import { deriveHistory } from '../src/history.mjs';
+import { prepareCampaigns } from '../src/recurrence-forecast.mjs';
 import { loadLedger, updateLedger, toRawWindows, toRecurrenceWindows } from '../src/observed.mjs';
 import { runPipeline } from '../src/publish.mjs';
 import { validateFeed } from '../scripts/validate-feed.mjs';
@@ -61,6 +62,48 @@ test('a December extension reuses the observation, including during the last thr
   assert.deepEqual(toRawWindows(updated).map(w=>[w.startDateRaw,w.endDateRaw]), [['12/9/2026','12/11/2026']]);
   assert.equal(toRecurrenceWindows(updated).length,1);
   assert.equal(updateLedger([prior],rows,'2026-12-11').length,1);
+});
+
+test('the November Smiles extension has one history row and preserves both dated observations', () => {
+  const sighting = (start, seen) => ({
+    id:'liv-g3', bank:'LIV', code:'G3', pct:80,
+    firstSeen:seen, lastSeen:seen, startKnownAt:seen, startDate:start, endDate:seen,
+  });
+  const first = sighting('2026-11-17','2026-11-18');
+  const extension = sighting('2026-11-17','2026-11-19');
+  const next = sighting('2026-11-25','2026-11-26');
+  const observations = [first,extension,next];
+  const saved = structuredClone(observations);
+  const raw = toRawWindows(observations);
+  assert.deepEqual(raw.map(r=>[r.startDateRaw,r.endDateRaw]),[
+    ['11/17/2026','11/19/2026'],['11/25/2026','11/26/2026'],
+  ]);
+  const hist = deriveHistory(new Date('2026-12-12T01:27:00Z'),raw).get('liv-g3').hist;
+  assert.deepEqual(hist.map(r=>r.len),['2 days','3 days']);
+  assert.deepEqual(toRawWindows([extension,first]),raw.slice(0,1));
+  assert.deepEqual(toRecurrenceWindows(observations).map(r=>r.knownAt.slice(0,10)),
+    ['2026-11-18','2026-11-19','2026-11-26']);
+  assert.deepEqual(observations,saved);
+});
+
+test('historical extensions require an unambiguous start, keep separate routes and yield to archive coverage', () => {
+  const early = {id:'rove-cm',bank:'ROVE',code:'CM',pct:40,startDate:'2026-11-26',startKnownAt:'2026-11-26',
+    firstSeen:'2026-11-26',lastSeen:'2026-11-30',endDate:'2026-11-30'};
+  const late = {...early,pct:55,firstSeen:'2026-12-02',startKnownAt:'2026-12-02',lastSeen:'2026-12-11',endDate:'2026-12-31'};
+  const other = {...late,id:'rove-af',code:'AF'};
+  const combined = toRawWindows([early,late,other]);
+  assert.equal(combined.length,2);
+  assert.deepEqual(combined[0],{bankName:'ROVE',partnerName:'CM',pct:55,startDateRaw:'11/26/2026',endDateRaw:'12/31/2026'});
+  assert.deepEqual(toRawWindows([early,late,other],[{...combined[0],endDateRaw:'11/30/2026'}]),[combined[1]]);
+  const versions = toRecurrenceWindows([early,late]);
+  const endings = date => prepareCampaigns(versions,new Date(date)).map(w=>w.end.toISOString().slice(0,10));
+  assert.deepEqual(endings('2026-12-01'),['2026-11-30']);
+  assert.deepEqual(endings('2026-12-02'),['2026-12-31']);
+  for (const change of [{startDateConflict:true},{startKnownAt:undefined},{startDate:undefined},
+    {startDate:'2026-12-01'},{endDate:undefined},{startKnownAt:'2027-01-01'}]) {
+    const separate=toRawWindows([early,{...late,...change}]);
+    assert.equal(separate.length,2);
+  }
 });
 
 test('an active extension removes only its own archived window, not a previous identical percentage', async () => {
