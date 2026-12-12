@@ -25,6 +25,10 @@ const UNTIL_DDMM = /\bat[ée]\s+(?:(?:(?:às|as)\s+)?(\d{1,2})(?:h|:)(\d{2})?\s+
 const PARA_TAIL = /\bpara\s+(?:o|a|os|as)\s+(.+?)\s*$/i;
 const INTERNAL_ACCOUNT_TRANSFER = /\b(?:transfer[eê]ncias?|transfira|transferir)\s+(?:(?:de\s+)?(?:seus\s+)?pontos\s+)?entre\s+(?:as\s+)?contas\s+(?:da\s+)?Livelo\b/gi;
 
+// Clube Premium lists an airport ride as a perk. Only ignore the exact
+// ground-transport phrase; the same card may still mention a points transfer.
+const AIRPORT_RIDE = /\btransfer\s+para\s+(?:o\s+)?aeroporto\b/gi;
+
 function cardText(variation) {
   return `${variation?.title ?? ''} ${variation?.description ?? ''}`.replace(/<[^>]+>|&nbsp;/gi, ' ');
 }
@@ -34,7 +38,7 @@ function isPartnerTransferCandidate(link, text) {
   if (/\/instituicoes-financeiras\//i.test(link)) return false;
   // A Clube subscription can advertise transfers between two Livelo accounts.
   // Remove only that phrase so a separate partner transfer still gets checked.
-  return /transf(?:er|ir)/i.test(text.replace(INTERNAL_ACCOUNT_TRANSFER, ' '));
+  return /transf(?:er|ir)/i.test(text.replace(INTERNAL_ACCOUNT_TRANSFER, ' ').replace(AIRPORT_RIDE, ' '));
 }
 
 function clock(hour, minute = '00') {

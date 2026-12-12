@@ -65,6 +65,27 @@ test('a shopping listing with internal account transfers can confirm zero partne
   assert.deepEqual(await livelo.parse(html), []);
 });
 
+test('an airport ride alone does not turn a valid empty Livelo listing into a failed collection', async () => {
+  const ride = { ...clubePremium, description: '<p>Aproveite transfer para aeroporto</p>', button: { redirectLink: '/clube' } };
+  const html = page([shopping, ride]);
+  assert.equal(livelo.isValidEmpty(html), true);
+  const entries = await livelo.parse(html);
+  assert.equal(entries.coverageComplete, true);
+  assert.equal(entries.length, 0);
+  assert.equal(livelo.isValidEmpty(page([ride])), false, 'a ride alone does not prove the listing loaded');
+  for (const extra of [
+    { description: ride.description + ' Transfira seus pontos para a Copa.' },
+    { button: smiles.button },
+  ]) {
+    const mixed = page([shopping, { ...ride, ...extra }]);
+    assert.equal(livelo.isValidEmpty(mixed), false);
+    assert.equal((await livelo.parse(mixed)).coverageComplete, false);
+  }
+  const withBonus = await livelo.parse(page([ride, { ...smiles, description: 'Transfira até 31/12.' }]));
+  assert.equal(withBonus.coverageComplete, true);
+  assert.deepEqual(withBonus.map(r => [r.partnerName, r.pct]), [['Smiles', 80]]);
+});
+
 test('a club perk cannot suppress a separate partner transfer mentioned on the same card', async () => {
   for (const card of [
     { ...clubePremium, description: clubePremium.description + ' Transfira também seus pontos para parceiros.' },
