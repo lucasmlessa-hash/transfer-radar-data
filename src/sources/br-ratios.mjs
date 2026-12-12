@@ -1,3 +1,5 @@
+import { liveloPartners } from './livelo-data.mjs';
+
 // Conversion rates for the Brazilian programmes, scraped from each partner's
 // own page.
 //
@@ -191,20 +193,8 @@ export function parsePartnerRatio(html, bank, now = new Date()) {
 
 /** Livelo's listing page -> [{ name, url }] for every active transfer partner. */
 export function liveloPartnerUrls(listingHtml) {
-  const raw = nextData(listingHtml);
-  if (!raw) return [];
-  let doc;
-  try { doc = JSON.parse(raw); } catch { return []; }
-  let list = null;
-  (function walk(o) {
-    if (Array.isArray(o)) { o.forEach(walk); return; }
-    if (o && typeof o === 'object') {
-      if (!list && Array.isArray(o.listPartners)) list = o.listPartners;
-      Object.values(o).forEach(walk);
-    }
-  })(doc);
-  return (list ?? [])
-    .filter((p) => p?.nomeParceiro && p?.redirectUrl && (!p.status || p.status === 'Ativo'))
+  return (liveloPartners(listingHtml) ?? [])
+    .filter(p => p.redirectUrl)
     // redirectUrl is absolute for most partners and root-relative for a few
     // (Hilton). Resolving here rather than at the fetch site keeps every
     // caller from having to know that.

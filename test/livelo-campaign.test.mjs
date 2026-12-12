@@ -16,11 +16,14 @@ const routes = entries => normalize(entries, now, new Map()).routes;
 test('official campaign pages make Flying Blue, Copa and Etihad visible as active bonuses', async () => {
   const entries = await source.parse(fixture('livelo-october'), { loadPage });
   assert.equal(entries.length, 3, 'duplicate carousel cards must not duplicate bonuses');
-  for (const [id, pct, startDate, endDate] of [
-    ['liv-af', 20, '2026-09-30', '2026-10-31'],
-    ['liv-cm', 50, '2026-10-01', '2026-10-15'],
-    ['liv-ey', 40, '2026-10-01', '2026-10-31'],
-  ]) assert.deepEqual(routes(entries).find(r => r.id === id).active, { pct, startDate, endDate });
+  for (const [id, pct, startDate, endDate, from, to, path] of [
+    ['liv-af', 20, '2026-09-30', '2026-10-31', '20:00', '20:59', 'flying-blue/LIVK0007'],
+    ['liv-cm', 50, '2026-10-01', '2026-10-15', '10:00', '23:59', 'copa/CPATransfer'],
+    ['liv-ey', 40, '2026-10-01', '2026-10-31', '10:00', '23:59', 'etihad/LIVK0005'],
+  ]) assert.deepEqual(routes(entries).find(r => r.id === id).active, { pct, startDate, endDate, terms: {
+    url: 'https://www.livelo.com.br/livelo-para-parceiros/' + path,
+    startsAt: startDate + 'T' + from + ':00-03:00', endsAt: endDate + 'T' + to + ':00-03:00',
+  }});
 });
 
 test('expired campaign year is preserved rather than rolled into the next year', async () => {
@@ -38,7 +41,8 @@ test('dates can come from campaign description and cross a year boundary', async
       .replace('20% de bônus para todos os clientes;', '20% de bônus para todos os clientes; Válido de 30/12 até 05/01/2027;')),
   });
   const af = normalize(entries, new Date('2026-12-31'), new Map()).routes.find(r => r.id === 'liv-af');
-  assert.deepEqual(af.active, { pct: 20, startDate: '2026-12-30', endDate: '2027-01-05' });
+  assert.deepEqual(af.active, { pct: 20, startDate: '2026-12-30', endDate: '2027-01-05',
+    terms: { url: 'https://www.livelo.com.br/livelo-para-parceiros/flying-blue/LIVK0007' } });
 });
 
 for (const [name, loader] of [

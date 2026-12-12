@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Run only after a successful deploy, using that build's saved feed artifact.
 // A live feed may instead be checked by the next build with its observation time.
-import { readFileSync, writeFileSync, openSync, closeSync, fsyncSync, renameSync, rmSync } from 'node:fs';
-import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { loadForecastStore, saveForecastStore } from '../src/forecast-store.mjs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { confirmForecastPublication, serializeForecastRecords } from '../src/forecast-records.mjs';
+import { confirmForecastPublication } from '../src/forecast-records.mjs';
 
 const usage = 'Usage: node scripts/confirm-forecast-publication.mjs --ledger <records.json> --feed <expected-feed.json> [--published-at <ISO timestamp>]';
 
@@ -28,26 +28,14 @@ function main(args) {
   const ledgerPath = path.resolve(options['--ledger']);
   const feedPath = path.resolve(options['--feed']);
   if (ledgerPath === feedPath) throw new Error('Ledger and expected feed must be different files');
-  const originalBytes = readFileSync(ledgerPath, 'utf8');
-  const original = readJson(originalBytes, 'forecast ledger');
+  const {ok,state:original,expected} = loadForecastStore(ledgerPath);
+  if (!ok) throw Error('invalid forecast ledger');
+  if (expected === null) throw Error('ENOENT: missing forecast ledger '+ledgerPath);
   const feed = readJson(readFileSync(feedPath, 'utf8'), 'published feed');
   const updated = confirmForecastPublication(original, feed, options['--published-at'] ?? new Date().toISOString());
   const newlyConfirmed = updated.records.filter((record, index) => record.publicationStatus === 'confirmed'
     && original.records[index].publicationStatus !== 'confirmed').length;
-  if (newlyConfirmed) {
-    // Write and flush beside the ledger, then rename on the same filesystem.
-    // A bad input or failed write leaves the existing ledger intact.
-    const temporary = path.join(path.dirname(ledgerPath), `.${path.basename(ledgerPath)}.publication-${randomUUID()}.tmp`);
-    try {
-      const fd = openSync(temporary, 'wx', 0o600);
-      try {
-        writeFileSync(fd, serializeForecastRecords(updated));
-        fsyncSync(fd);
-      } finally { closeSync(fd); }
-      if (readFileSync(ledgerPath, 'utf8') !== originalBytes) throw new Error('Forecast ledger changed during confirmation; refusing to overwrite it');
-      renameSync(temporary, ledgerPath);
-    } finally { rmSync(temporary, { force: true }); }
-  }
+  if (newlyConfirmed) saveForecastStore(ledgerPath, updated, { expected });
   console.log(JSON.stringify({ confirmed: newlyConfirmed }));
 }
 

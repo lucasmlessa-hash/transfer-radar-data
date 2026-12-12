@@ -32,7 +32,7 @@ test('daily tick dispatches only the ratio workflow, which publishes the feed th
   assert.equal(calls[1].options.redirect, 'manual');
 });
 
-test('prepared production schedule collects every four hours while the default remains paused', () => {
+test('prepared production schedule collects at midnight UTC with six daily cycles while the default remains paused', () => {
   const config = JSON.parse(readFileSync(new URL('../cloud-scheduler/wrangler.jsonc', import.meta.url), 'utf8')
     .replace(/^\s*\/\/.*$/gm, ''));
   assert.deepEqual(config.triggers.crons, []);
@@ -41,15 +41,15 @@ test('prepared production schedule collects every four hours while the default r
     assert.ok(match, 'each event uses a fixed UTC hour');
     return match[1].split(',').map(Number);
   }).sort((a, b) => a - b);
-  assert.deepEqual(hours, [1, 5, 9, 10, 11, 13, 17, 21]);
+  assert.deepEqual(hours, [0, 5, 9, 10, 11, 13, 17, 21]);
   const collections = hours.filter(hour => ![10, 11].includes(hour));
   const gaps = collections.map((hour, index) =>
     (collections[(index + 1) % collections.length] - hour + 24) % 24);
-  assert.ok(gaps.every(gap => gap === 4), 'collection cadence includes the overnight interval');
+  assert.deepEqual(gaps,[5,4,4,4,4,3]);
 });
 
 test('intermediate ticks dispatch only build-feed without refreshing daily references', async () => {
-  for (const timestamp of ['01:00', '05:00', '13:00', '17:00', '21:00']) {
+  for (const timestamp of ['00:00', '05:00', '13:00', '17:00', '21:00']) {
     const calls = [];
     const result = await runScheduled(Date.parse(`2026-10-14T${timestamp}:00Z`), env, async (url, options) => {
       calls.push({ url, options });
@@ -246,7 +246,7 @@ test('public requests cannot manually dispatch workflows', async () => {
 });
 
 test('unexpected cron hours fail rather than dispatching extra jobs', async () => {
-  for (const hour of [0, 2, 3, 4, 6, 7, 8, 12, 14, 15, 16, 18, 19, 20, 22, 23]) {
+  for (const hour of [1, 2, 3, 4, 6, 7, 8, 12, 14, 15, 16, 18, 19, 20, 22, 23]) {
     await assert.rejects(runScheduled(Date.UTC(2026, 9, 14, hour), env,
       () => { throw Error('must not fetch'); }), /schedule/i);
   }

@@ -13,6 +13,18 @@ test('only proof of a publicly served feed recovers publication, never a previou
   const first=await runPipeline({fixtures:true,fixturesDir,outDir,forecastLedgerPath,now:new Date('2026-07-24T09:00:00Z')});
   assert.equal(first.ok,true);
   const original=JSON.parse(readFileSync(path.join(outDir,'feed.json'),'utf8'));
+  const firstLedger=JSON.parse(readFileSync(forecastLedgerPath,'utf8'));
+  const sample=firstLedger.samples.find(s=>s.at===original.generatedAt);
+  const evidenced=original.routes.filter(r=>r.active?.campaignId||r.upcoming?.campaignId);
+  assert.ok(evidenced.length>0,'public feed must carry campaign provenance from the updated ledger');
+  for(const r of evidenced) {
+    const w=r.active?.campaignId?r.active:r.upcoming;
+    const observation=[...sample.offers,...sample.announcements].find(o=>o.id===r.id);
+    assert.equal(w.campaignId,observation.campaignId);
+    assert.equal(w.campaignStartDate,observation.campaignStartDate);
+    assert.equal(w.firstKnownAt,observation.knownAt);
+    assert.deepEqual(first.routes.find(route=>route.id===r.id),r,'returned routes match the artifact');
+  }
   await runPipeline({fixtures:true,fixturesDir,outDir,forecastLedgerPath,now:new Date('2026-07-24T10:00:00Z')});
   let ledger=JSON.parse(readFileSync(forecastLedgerPath,'utf8'));
   assert.ok(ledger.records.every(r=>r.publicationStatus==='unconfirmed'));

@@ -184,6 +184,11 @@
         "type": "number"
       }
     },
+    "routeCodes": {
+      "description": "Optional mapping of directory names to supported program codes for route alerts.",
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^[A-Z0-9]+$" }
+    },
     "directory": {
       "type": "object",
       "additionalProperties": {

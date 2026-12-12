@@ -90,7 +90,16 @@ jobs:
             echo "no previous feed at $FEED_URL (first deploy, or unreachable) — cliff guard stays off this run"
           fi
 
+      # This repository already has a publication ledger. Never silently
+      # initialize an empty one on a runner with an incomplete checkout.
+      - name: Require existing campaign and forecast ledgers
+        run: |
+          test -s data/observed-windows.json
+          test -s data/forecast-records.json
+
       - name: Run pipeline
+        env:
+          TRANSFER_RADAR_FORECAST_STORE: monthly
         id: build
         run: npm run build
 
@@ -130,6 +139,7 @@ jobs:
           # status --porcelain, not diff --quiet: the latter is blind to an
           # untracked file, and the ledger's very first appearance is one.
           files=(data/observed-windows.json data/forecast-records.json)
+          if [ -d data/forecast-records ]; then files+=(data/forecast-records); fi
           if [ -f data/accor-fixing.json ]; then files+=(data/accor-fixing.json); fi
           if [ -z "$(git status --porcelain -- "${files[@]}")" ]; then
             echo "ledger unchanged"
@@ -199,10 +209,12 @@ jobs:
       - name: Confirm forecasts from the successful deployment
         run: |
           node scripts/confirm-forecast-publication.mjs --ledger data/forecast-records.json --feed .forecast-publication/feed.json
-          if [ -n "$(git status --porcelain -- data/forecast-records.json)" ]; then
+          files=(data/forecast-records.json)
+          if [ -d data/forecast-records ]; then files+=(data/forecast-records); fi
+          if [ -n "$(git status --porcelain -- "${files[@]}")" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/forecast-records.json
+            git add -- "${files[@]}"
             git commit -m "chore(data): confirm published forecasts $(date -u +%FT%TZ)"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"

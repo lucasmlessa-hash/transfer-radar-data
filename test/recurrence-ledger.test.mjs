@@ -129,7 +129,9 @@ test('a last-day start observed at the closing coverage boundary is a positive c
 
 function coveredLedger({ uncertain = false, positive = false, gap = false } = {}) {
   const modern = route(), legacy = route();
-  // Same model and window intentionally stress separation by target semantics.
+  // Use one synthetic model with two targets to isolate target semantics.
+  // Production v3 requires campaign_start and cannot emit the calendar variant.
+  modern.forecast.modelVersion = legacy.forecast.modelVersion = 'fixture-dual-target';
   delete legacy.forecast.target; delete legacy.forecast.horizonMode; delete legacy.forecast.context;
   delete legacy.forecast.horizons[0].days;
   let state = issue([modern, legacy]);

@@ -1,20 +1,21 @@
 # Coletas em nuvem
 
-## Preparação local de 01/11/2026 — intervalo de quatro horas
+## Preparação local de 11/12/2026 — emissão na virada UTC
 
 A nova frequência está preparada no código e na configuração, **sem publicação
 ou ativação externa nesta alteração**. O ambiente padrão continua sem crons.
-O ambiente `production` está preparado com `0 1,5,9,10,11,13,17,21 * * *` UTC:
+O ambiente `production` está preparado com `0 0,5,9,10,11,13,17,21 * * *` UTC:
 
-- **01, 05, 13, 17 e 21 UTC:** solicita somente `build-feed.yml`, para coletar
+- **00, 05, 13, 17 e 21 UTC:** solicita somente `build-feed.yml`, para coletar
   promoções e registrar observações do histórico. Não repete o workflow de
   taxas nem a atualização diária de referências.
 - **09 UTC:** mantém `refresh-br-ratios.yml` e o build encadeado ao final.
 - **10 e 11 UTC:** mantém, respectivamente, a recuperação diária condicional
   e a verificação final, sem uma nova tentativa às 11 UTC.
 
-Assim, as seis coletas programadas ficam separadas por quatro horas, incluindo
-a virada do dia. O histórico só pode resolver uma janela como “não observada”
+As seis coletas diárias ficam separadas por três a cinco horas. O ciclo das
+00 UTC começa na virada da janela de previsão, às 21h de Brasília. A previsão
+anterior expira enquanto a nova emissão ainda está em processamento. O histórico só pode resolver uma janela como “não observada”
 quando há amostras saudáveis com lacunas de no máximo seis horas. A frequência
 preparada permite formar essa evidência; não comprova que a coleta ocorreu.
 Falhas, atrasos e lacunas maiores continuam como coleta incompleta, fora das

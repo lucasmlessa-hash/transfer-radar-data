@@ -120,6 +120,7 @@ function columnsFor($, table) {
 // contract other tests assert on).
 function parseHistoryFrom($) {
   const out = [];
+  Object.defineProperty(out, 'archiveComplete', {value: true, writable: true});
   const current = findBonusTable($);
   const table = findHistoryTable($, current);
   if (!table) return out;
@@ -135,11 +136,17 @@ function parseHistoryFrom($) {
     }
   }
   if (!columns) return out;
+  const requiredCells = Math.max(...Object.values(columns)) + 1;
 
   table.find('tr').each((_, el) => {
-    const cells = $(el).find('td');
-    if (inheritedWidth !== undefined && cells.length !== inheritedWidth) return;
-    if (cells.length <= Math.max(...Object.values(columns))) return; // header / layout rows
+    const cells = $(el).children('td');
+    if (!cells.length || (cells.length === 1 && cells.is('[colspan]'))) return;
+    // A broken data row can disappear while the remaining archive still
+    // exceeds its volume floor. Keep this independent from the live table.
+    if (cells.length < requiredCells || (inheritedWidth !== undefined && cells.length !== inheritedWidth)) {
+      out.archiveComplete = false;
+      return;
+    }
     const details = cellText($, cells[columns.details]);
     // "[Targeted]" rows are offers mailed to selected cardholders, not public
     // windows — counting them would inflate the odds an ordinary user ever
@@ -179,7 +186,9 @@ export const source = {
 
     // Hand the archive off before parsing current bonuses: the loop below
     // mutates date cells (find('p').remove()) on this same document.
-    recordHistory(source.id, parseHistoryFrom($));
+    const history = parseHistoryFrom($);
+    Object.defineProperty(out, 'archiveComplete', {value: history.archiveComplete});
+    recordHistory(source.id, history);
 
     if (!table) {
       console.warn('[frequentmiler] could not locate the current/upcoming bonus table');

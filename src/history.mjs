@@ -454,7 +454,13 @@ export function deriveHistory(now = new Date(), raw = rawHistory()) {
       ...(wait === undefined ? {} : { wait }),
       forecast: forecastMetadata(windows, wait, now),
       typical: typicalRange(windows.map((w) => w.pct)),
-      hist: windows.map((w) => ({ w: windowLabel(w.start), pct: w.pct, len: lengthLabel(w.start, w.end) })),
+      // Normalize can remove the exact ongoing campaign before serialization.
+      // The public history contract remains { w, pct, len } for installed clients.
+      hist: windows.map(({ start, end, pct }) => Object.defineProperties(
+        { w: windowLabel(start), pct, len: lengthLabel(start, end) },
+        { startDate: { value: start.toISOString().slice(0, 10) },
+          endDate: { value: end.toISOString().slice(0, 10) } },
+      )),
     };
     if (next) entry.next = next;
     if (ended) entry.ended = ended;

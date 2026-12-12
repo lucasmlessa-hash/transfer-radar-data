@@ -32,6 +32,7 @@ function checkKeys(obj, required, allowed, ctx) {
   }
 }
 
+const CAMPAIGN_KEYS = ['campaignId', 'campaignStartDate', 'firstKnownAt'];
 function validateOfficialTerms(window, ctx) {
   if (window.terms !== undefined) {
     const t = window.terms;
@@ -48,6 +49,17 @@ function validateOfficialTerms(window, ctx) {
       || !Number.isFinite(l.pct) || l.pct <= 0 || typeof l.label !== 'string' || !l.label.trim())
       || Math.max(...t.levels.map(l=>l.pct)) !== window.pct)) fail(ctx + ': invalid bonus levels');
     if (t.note !== undefined && typeof t.note !== 'string') fail(ctx + ': invalid terms note');
+  }
+}
+function validateCampaignProvenance(window, generatedAt, ctx) {
+  if (!CAMPAIGN_KEYS.some(key => key in window)) return;
+  const validDay = value => typeof value === 'string' && ISO_DATE.test(value)
+    && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  if (!CAMPAIGN_KEYS.every(key => key in window) || typeof window.campaignId !== 'string' || !window.campaignId.trim()
+    || !validDay(window.campaignStartDate) || !validDay(window.startDate) || window.campaignStartDate > window.startDate
+    || typeof window.firstKnownAt !== 'string' || !ISO_DATETIME.test(window.firstKnownAt)
+    || !Number.isFinite(Date.parse(window.firstKnownAt)) || Date.parse(window.firstKnownAt) > Date.parse(generatedAt)) {
+    fail(`${ctx}: invalid campaign provenance`);
   }
 }
 
@@ -119,8 +131,7 @@ function validateRoute(r, i) {
   if ('active' in r) {
     const actx = `${ctx}.active`;
     if (!isPlainObject(r.active)) fail(`${actx}: must be an object`);
-    checkKeys(r.active, ['pct', 'endDate'], ['pct', 'startDate', 'endDate', 'terms'], actx);
-    validateOfficialTerms(r.active, actx);
+    checkKeys(r.active, ['pct', 'endDate'], ['pct', 'startDate', 'endDate', 'terms', ...CAMPAIGN_KEYS], actx);
     if (typeof r.active.pct !== 'number') fail(`${actx}.pct: must be a number`);
     if (typeof r.active.endDate !== 'string' || !ISO_DATE.test(r.active.endDate)) {
       fail(`${actx}.endDate: must be an ISO date (YYYY-MM-DD), got ${JSON.stringify(r.active.endDate)}`);
@@ -136,8 +147,7 @@ function validateRoute(r, i) {
   if ('upcoming' in r) {
     const uctx = `${ctx}.upcoming`;
     if (!isPlainObject(r.upcoming)) fail(`${uctx}: must be an object`);
-    checkKeys(r.upcoming, ['pct', 'startDate', 'endDate'], ['pct', 'startDate', 'endDate', 'terms'], uctx);
-    validateOfficialTerms(r.upcoming, uctx);
+    checkKeys(r.upcoming, ['pct', 'startDate', 'endDate'], ['pct', 'startDate', 'endDate', 'terms', ...CAMPAIGN_KEYS], uctx);
     if (typeof r.upcoming.pct !== 'number') fail(`${uctx}.pct: must be a number`);
     for (const k of ['startDate', 'endDate']) {
       if (typeof r.upcoming[k] !== 'string' || !ISO_DATE.test(r.upcoming[k])) {
@@ -259,6 +269,10 @@ export function validateFeed(doc) {
   }
   if (!Array.isArray(doc.routes)) fail('feed.routes: must be an array');
   doc.routes.forEach(validateRoute);
+  for (const [i, route] of doc.routes.entries()) for (const key of ['active', 'upcoming']) {
+    if (route[key]) validateOfficialTerms(route[key], `routes[${i}].${key}`);
+    if (route[key]) validateCampaignProvenance(route[key], doc.generatedAt, `routes[${i}].${key}`);
+  }
   if ('health' in doc) {
     const h = doc.health;
     if (!isPlainObject(h)) fail('feed.health: must be an object');
@@ -338,7 +352,7 @@ export function validatePartners(doc) {
   // conferida à mão. Razões mudam (desvalorização é rotina), e uma errada
   // corrompe o ¢/pt e a ordenação BEST VALUE sem barulho — por isso a data é
   // obrigatória por banco e um teste falha quando ela envelhece.
-  const optional = ['airlineIconUrls', 'transferTimes', 'transferTimeMeta', 'airlineValueMeta', 'ratioProvenance', 'ratioTiers'];
+  const optional = ['routeCodes', 'airlineIconUrls', 'transferTimes', 'transferTimeMeta', 'airlineValueMeta', 'ratioProvenance', 'ratioTiers'];
   checkKeys(doc, required, [...required, ...optional], 'partners');
   if (doc.version !== 1) fail(`partners.version: must be 1, got ${JSON.stringify(doc.version)}`);
 
@@ -487,6 +501,13 @@ export function validatePartners(doc) {
     for (const g of ['air', 'hotel']) {
       if (!Array.isArray(entry[g])) fail(`${ctx}.${g}: must be an array`);
       entry[g].forEach((t, j) => validatePartnerTuple(t, `${ctx}.${g}[${j}]`));
+    }
+  }
+  if (Object.hasOwn(doc, 'routeCodes')) {
+    if (!isPlainObject(doc.routeCodes)) fail('partners.routeCodes: must be an object');
+    const names = new Set(Object.values(doc.directory).flatMap(d => [...d.air, ...d.hotel].map(([name]) => name)));
+    for (const [name, code] of Object.entries(doc.routeCodes)) {
+      if (!names.has(name) || typeof code !== 'string' || !/^[A-Z0-9]+$/.test(code)) fail('partners.routeCodes: invalid partner ' + name);
     }
   }
   if (Object.hasOwn(doc, 'ratioTiers')) validateRatioTiers(doc);

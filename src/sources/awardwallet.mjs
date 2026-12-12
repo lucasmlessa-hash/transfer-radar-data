@@ -11,7 +11,12 @@ import * as cheerio from 'cheerio';
 //   </div>
 // Only the master grid is parsed — the per-bank grids below it repeat the same rows.
 
-const DATE = /[A-Z][a-z]+\.?\s+\d{1,2},?\s+\d{4}/;
+const DATE = /\b(?:([a-z]{3,})\.?\s+(\d{1,2})|(\d{1,2})\s+([a-z]{3,})\.?),?\s+(\d{4})\b/i;
+
+function deadline(text) {
+  const m = text.match(DATE);
+  return m ? (m[1] || m[4]) + ' ' + (m[2] || m[3]) + ', ' + m[5] : '';
+}
 
 export const source = {
   id: 'awardwallet',
@@ -35,6 +40,9 @@ export const source = {
       };
 
       const bankName = cell('.tt-from');
+      // The same bank name can identify different membership programmes.
+      // Capture the sender's region separately before stripping display text.
+      const originRegion = $row.find('.tt-from-region').first().text().replace(/\s+/g, ' ').trim();
       const partnerName = cell('.tt-to');
       const bonus = $row.find('.tt-bonus').text().replace(/\s+/g, ' ').trim();
 
@@ -46,7 +54,7 @@ export const source = {
       // transfer. They do not change the transfer ratio.
       if (!pctMatch && /^get\s+[\d,]+\s+bonus\s+(?:[\w-]+\s+){0,3}(?:points|miles)\s+for joining\b/i.test(bonus)) return;
       const endDateRaw = pctMatch
-        ? (bonus.slice(pctMatch.index + pctMatch[0].length).match(DATE) || [''])[0].replace(/\s+/g, ' ')
+        ? deadline(bonus.slice(pctMatch.index + pctMatch[0].length))
         : '';
 
       if (!bankName || !partnerName || !pctMatch || !endDateRaw) {
@@ -60,7 +68,7 @@ export const source = {
       const hasRange = pctMatch[2] !== undefined;
       const pct = hasRange ? Math.max(Number(pctMatch[1]), Number(pctMatch[2])) : Number(pctMatch[1]);
       const upTo = hasRange || /\bup\s+to\s*$/i.test(bonus.slice(0, pctMatch.index));
-      out.push({ bankName, partnerName, pct, endDateRaw, sourceUrl: source.url,
+      out.push({ bankName, partnerName, pct, endDateRaw, originRegion, sourceUrl: source.url,
         sourceId: source.id, bonusKind: upTo ? 'up_to' : 'fixed', conditionsText: bonus.slice(0, 600) });
     });
 

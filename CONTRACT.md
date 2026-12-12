@@ -253,10 +253,12 @@ observed frequency and is only a descriptive fitted reference, not an independen
 forecast benchmark. The UI recomputes these aggregates for its route/search
 filters and offers all/closed/open period filters for the record list.
 
-The cloud scheduler configuration is prepared for feed collection every four
-hours, with daily reference refresh/retries retained. This preparation does not
-activate it. A report served in the same artifact as a newly deployed feed may
-show its confirmation only on the following collection (normally four hours).
+The local scheduler configuration targets six collection cycles at 00, 05,
+09, 13, 17 and 21 UTC with three to five hours between cycles. The 09 UTC
+refresh retains the daily reference checks and recovery policy. Scheduling
+requires a separate deployment. A newly deployed forecast may first appear
+as confirmed in the next collection. The client waits for the new issuance
+when the previous window has already started.
 The client loads history separately: a missing/error report cannot invalidate
 a usable feed/partners pair. Old cached history is visibly dated after a failed
 refresh. Tests and fixtures never touch the production ledger unless an explicit
@@ -358,9 +360,64 @@ One observed start never fills gaps in the rest of its evaluation window.
 
 `forecast-history.json` preserves v2/v3 for older clients. `forecast-history-monthly.json` includes all versions and monthly records; models and horizons remain separate. The UI displays three probabilities for the same named origin together, with exact end dates. History retains model and horizon filters.
 
+## Public campaign provenance
+
+`active` and `upcoming` may include `campaignId`, `campaignStartDate` and
+`firstKnownAt`. They are an all-or-nothing optional group and require a known
+listing `startDate`. The canonical `campaignStartDate` is no later than that
+listing date; `firstKnownAt` is a timestamp no later than `generatedAt`.
+Legacy windows without the group remain valid.
+
+These fields come from the current generation's prospective ledger sample,
+after observation processing. `campaignId` and the original start survive an
+overlapping extension or republication. `firstKnownAt` preserves the earliest
+known observation or announcement, including announcements before activation.
+It describes this collector's knowledge, not proof of the first public mention
+anywhere on the internet. A track record must only credit a forecast confirmed
+before both this time and the canonical start.
+
+No provenance is exported for unknown/contradictory starts, conflicting or
+carried offers, mismatched current samples, or an unavailable ledger. Old
+provenance copied from a previous feed is removed rather than inherited.
+Export does not alter ledger observations or previously recorded forecasts.
+
 An active or upcoming window may include `terms` verified for that campaign.
 `url` identifies its official terms, `startsAt` and `endsAt` use the issuer's
 local date and explicit UTC offset. The published closing minute is inclusive.
 `bonusCap` is a limit on extra destination points for the campaign.
 `levels` lists documented percentages and eligibility labels. Without these
 fields the numeric limit, exact time and applicable tiers are unknown.
+
+## Directory and forecast safeguards added on 2026-12-11
+
+An optional `partners.routeCodes` maps exact directory names to supported
+program codes. A current origin and destination pair determines whether the
+client can offer a subscription or use a forecast. An old observation alone
+does not establish a current partnership. Unmapped markets remain available
+for inspection. A count of parsed valuation rows is distinct from the count
+of current observations accepted into valuations.
+
+For production training, `health.sources["forecast-archive"]` requires a
+complete Frequent Miler archive, at least 220 resolved campaigns and at least
+half of the previous reported count. Incomplete inputs, unreadable histories
+or failed model convergence pause new estimates. A retained forecast keeps
+its original issue date. Complete current offers can still be published.
+`coverageIssue` on an excluded observation records the first known impediment
+and time. Optional source, status and previous observation time explain the
+failure. The summary reconciles all horizons and reports each series separately.
+
+The CI build sets `TRANSFER_RADAR_FORECAST_STORE=monthly`. Its two existing
+ledger files must be present on the production branch. A first successful
+write replaces the forecast monolith with a `forecast-months-v1` index after
+checking a complete round trip. The sibling `data/forecast-records/` directory
+contains UTC months grouped by issue or collection time, original array
+positions and alternating file names. The index records SHA-256 digests.
+Commit the index and parts together in both build and confirmation steps.
+The public feed and the two history endpoints retain their client formats.
+
+Use `loadForecastStore` and `saveForecastStore` for either storage format.
+Both the build and confirmation check the original snapshot under an exclusive
+write lock. A changed snapshot, missing part or failed checksum requires
+inspection. After a forced interruption verify that no writer is running
+before handling a remaining `.lock` file. Restore the matching index and
+directory from the same Git revision when recovering data.

@@ -18,6 +18,7 @@
 
 import * as cheerio from 'cheerio';
 import { resolveBank, resolvePartner, partnerDisplayName } from '../aliases.mjs';
+import { liveloPartners } from './livelo-data.mjs';
 
 // Neither airline nor hotel: coalition/shopping programmes the product's
 // air/hotel directory model deliberately does not carry.
@@ -116,22 +117,12 @@ function nextData(html) {
 
 /** Livelo's listPartners (status "Ativo") -> { air: Map, hotel: Map }. */
 export function parseLiveloDirectory(html) {
-  const doc = nextData(html);
-  if (!doc) return null;
-  let lp = null;
-  (function walk(o) {
-    if (Array.isArray(o)) { o.forEach(walk); return; }
-    if (o && typeof o === 'object') {
-      if (!lp && Array.isArray(o.listPartners)) lp = o.listPartners;
-      Object.values(o).forEach(walk);
-    }
-  })(doc);
+  const lp = liveloPartners(html);
   if (!lp) return null;
   const out = { air: new Map(), hotel: new Map() };
   for (const p of lp) {
     const name = p.nomeParceiro;
-    if (typeof name !== 'string' || !name || NOT_TRAVEL.test(name)) continue;
-    if (p.status && p.status !== 'Ativo') continue;
+    if (NOT_TRAVEL.test(name)) continue;
     const bucket = HOTELISH.test(name) ? 'hotel' : 'air';
     out[bucket].set(canonical(name), '—'); // Livelo publishes no ratios on this page
   }
@@ -164,6 +155,16 @@ export function parseEsferaDirectory(html) {
 
 const sortPairs = (m) => [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 
+// Match the feed's cliff guard per category. A surviving airline list cannot
+// demonstrate coverage of a hotel table that disappeared, or vice versa.
+export function directoryIncomplete(saved, scraped) {
+  if (!scraped || !(scraped.air.size || scraped.hotel.size)) return true;
+  return ['air', 'hotel'].some(bucket => {
+    const expected = (saved?.[bucket] ?? []).filter(([name]) => !scraped.indirect?.has(name)).length;
+    return scraped[bucket].size < expected / 2;
+  });
+}
+
 /**
  * Merges scraped per-bank lists over the curated directory. Per bank: a
  * non-empty scrape replaces the curated lists wholesale (partners that left
@@ -177,7 +178,7 @@ export function mergeDirectory(curated, scrapedByBank, ratioTiers = {}) {
     const scraped = scrapedByBank[bank];
     const tiers = ratioTiers[bank] ?? {};
     const officialCiti = bank === 'CITI' && Object.keys(tiers).length > 0;
-    const useScrape = !officialCiti && scraped && (scraped.air.size || scraped.hotel.size);
+    const useScrape = !officialCiti && !directoryIncomplete(saved, scraped);
     out[bank] = {};
     for (const bucket of ['air', 'hotel']) {
       const savedRows = saved[bucket] ?? [];

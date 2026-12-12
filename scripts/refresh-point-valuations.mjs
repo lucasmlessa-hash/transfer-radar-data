@@ -60,17 +60,17 @@ export async function refreshPointValuations({
           parsed = (source.parse ?? parsePointValuations)(html, source.id, { now });
         }
       } catch (failure) { error = failure.message; diagnostics = failure.diagnostics; }
-      const verifiedCodes = Object.keys(parsed?.values ?? {}), missingCodes = parsed?.missingCodes ?? source.codes;
+      const extractedCodes = Object.keys(parsed?.values ?? {}), missingCodes = parsed?.missingCodes ?? source.codes;
       const status = error ? 'failed' : missingCodes.length ? 'degraded' : 'ok';
       const evidence = parsed?.diagnostics ?? diagnostics;
-      const attemptReport = { attempt, status, verifiedCodes, missingCodes,
+      const attemptReport = { attempt, status, extractedCodes, missingCodes,
         ...(error ? { error } : {}), ...(evidence ? { diagnostics: evidence } : {}) };
       if (status !== 'ok') {
         // Capture each failed public response before retrying, even if a later
         // response succeeds. Raw HTML stays outside reports and partner data.
         const htmlCapture = captureHtml(diagnosticsDir, source.id, attempt, html);
         if (htmlCapture) attemptReport.htmlCapture = htmlCapture;
-        log(`[valuations] ${source.id} attempt ${attempt}/3: ${verifiedCodes.length}/${source.codes.length} verified (${status})${error ? ': ' + error : ''}`);
+        log(`[valuations] ${source.id} attempt ${attempt}/3: ${extractedCodes.length}/${source.codes.length} extracted (${status})${error ? ': ' + error : ''}`);
         if (status === 'degraded' && evidence) log(`[valuations] ${source.id} diagnostics: ${JSON.stringify(evidence)}`);
       }
       attempts.push(attemptReport);
@@ -82,22 +82,26 @@ export async function refreshPointValuations({
     }
     return { ...selected, attempts };
   }));
+  const accepted = applyPointValuations(doc, collected, asOf, report);
   for (const { source, parsed, error, diagnostics, selectedAttempt, attempts } of collected) {
-    const values = parsed?.values ?? {};
+    const extractedCodes = Object.keys(parsed?.values ?? {});
+    const verifiedCodes = extractedCodes.filter(code => accepted.get(source.id).has(code));
+    const rejectedCodes = extractedCodes.filter(code => !accepted.get(source.id).has(code));
     const missingCodes = parsed?.missingCodes ?? source.codes;
-    const status = error ? 'failed' : missingCodes.length ? 'degraded' : 'ok';
+    const status = error ? 'failed' : missingCodes.length || rejectedCodes.length ? 'degraded' : 'ok';
     const evidence = parsed?.diagnostics ?? diagnostics;
     report.sources[source.id] = { status, checkedAt, source: source.url, selectedAttempt, attempts,
-      verifiedCodes: Object.keys(values), missingCodes, ...(error ? { error } : {}),
+      extractedCodes, verifiedCodes, rejectedCodes, missingCodes, ...(error ? { error } : {}),
       ...(parsed?.evidence ? { evidence: parsed.evidence } : {}),
       ...(status !== 'ok' && evidence ? { diagnostics: evidence } : {}) };
     if (status !== 'ok') {
       report.ok = false;
-      report.failures.push({ source: source.id, error: error ?? 'Missing or unreadable valuation cells', missingCodes });
+      report.failures.push({ source: source.id, error: error ?? (rejectedCodes.length
+        ? 'Extracted valuations excluded by freshness or publisher checks' : 'Missing or unreadable valuation cells'),
+        missingCodes, rejectedCodes });
     }
-    log(`[valuations] ${source.id}: ${Object.keys(values).length}/${source.codes.length} verified (${status})`);
+    log(`[valuations] ${source.id}: ${verifiedCodes.length}/${source.codes.length} verified (${status})`);
   }
-  applyPointValuations(doc, collected, asOf, report);
   validatePartners(doc);
   report.changed = JSON.stringify(doc) !== before;
   if (!dryRun && report.changed) {
