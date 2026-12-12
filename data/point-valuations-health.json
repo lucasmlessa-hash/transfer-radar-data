@@ -1,20 +1,20 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-11T10:01:14.918Z",
+  "checkedAt": "2026-12-12T09:01:48.865Z",
   "verified": 38,
   "changed": true,
   "written": true,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "AC",
             "AF",
             "AA",
@@ -38,6 +38,27 @@
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "AC",
+        "AF",
+        "AA",
+        "AS",
+        "AV",
+        "BA",
+        "IB",
+        "EI",
+        "QR",
+        "AY",
+        "CX",
+        "DL",
+        "F9",
+        "B6",
+        "LH",
+        "QF",
+        "WN",
+        "UA",
+        "VS"
+      ],
       "verifiedCodes": [
         "AC",
         "AF",
@@ -59,18 +80,19 @@
         "UA",
         "VS"
       ],
+      "rejectedCodes": [],
       "missingCodes": []
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "AM",
             "AC",
             "AS",
@@ -99,6 +121,32 @@
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "AM",
+        "AC",
+        "AS",
+        "AA",
+        "NH",
+        "AV",
+        "BA",
+        "IB",
+        "EI",
+        "QR",
+        "AY",
+        "CX",
+        "DL",
+        "EK",
+        "EY",
+        "AF",
+        "F9",
+        "B6",
+        "QF",
+        "SQ",
+        "WN",
+        "TK",
+        "UA",
+        "VS"
+      ],
       "verifiedCodes": [
         "AM",
         "AC",
@@ -125,18 +173,19 @@
         "UA",
         "VS"
       ],
+      "rejectedCodes": [],
       "missingCodes": []
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "AC",
             "AF",
             "AS",
@@ -165,6 +214,32 @@
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "AC",
+        "AF",
+        "AS",
+        "AA",
+        "NH",
+        "AV",
+        "BA",
+        "IB",
+        "EI",
+        "QR",
+        "AY",
+        "CX",
+        "DL",
+        "EK",
+        "EY",
+        "F9",
+        "JL",
+        "B6",
+        "LH",
+        "SQ",
+        "WN",
+        "TK",
+        "UA",
+        "VS"
+      ],
       "verifiedCodes": [
         "AC",
         "AF",
@@ -191,18 +266,19 @@
         "UA",
         "VS"
       ],
+      "rejectedCodes": [],
       "missingCodes": []
     },
     "omaat": {
-      "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "status": "degraded",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "AC",
             "AF",
             "AS",
@@ -230,7 +306,33 @@
           "missingCodes": []
         }
       ],
-      "verifiedCodes": [
+      "extractedCodes": [
+        "AC",
+        "AF",
+        "AS",
+        "NH",
+        "AA",
+        "AV",
+        "BA",
+        "IB",
+        "EI",
+        "QR",
+        "AY",
+        "CX",
+        "DL",
+        "EK",
+        "EY",
+        "JL",
+        "B6",
+        "LH",
+        "SQ",
+        "WN",
+        "TK",
+        "UA",
+        "VS"
+      ],
+      "verifiedCodes": [],
+      "rejectedCodes": [
         "AC",
         "AF",
         "AS",
@@ -259,76 +361,82 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
         {
           "attempt": 1,
           "status": "degraded",
-          "verifiedCodes": [],
+          "extractedCodes": [],
           "missingCodes": [
             "CM"
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 234653,
+            "bytes": 238437,
             "truncated": false
           }
         },
         {
           "attempt": 2,
           "status": "degraded",
-          "verifiedCodes": [],
+          "extractedCodes": [],
           "missingCodes": [
             "CM"
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt2.html",
-            "bytes": 234653,
+            "bytes": 238437,
             "truncated": false
           }
         },
         {
           "attempt": 3,
           "status": "degraded",
-          "verifiedCodes": [],
+          "extractedCodes": [],
           "missingCodes": [
             "CM"
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt3.html",
-            "bytes": 234653,
+            "bytes": 238437,
             "truncated": false
           }
         }
       ],
+      "extractedCodes": [],
       "verifiedCodes": [],
+      "rejectedCodes": [],
       "missingCodes": [
         "CM"
       ]
     },
     "milhasbot-smiles": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "G3"
           ],
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "G3"
+      ],
       "verifiedCodes": [
         "G3"
       ],
+      "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-11T10:01:14.918Z",
+        "checkedAt": "2026-12-12T09:01:48.865Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
           "month": "2026-12",
@@ -338,23 +446,23 @@
           ]
         },
         "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-06-2026%27&%40dataFinalCotacao=%2712-11-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-10",
-          "timestampBrasilia": "2026-12-10 13:06:31.341120",
-          "brlPerUsd": 5.7344
+          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-07-2026%27&%40dataFinalCotacao=%2712-12-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
+          "date": "2026-12-11",
+          "timestampBrasilia": "2026-12-11 13:09:20.232493",
+          "brlPerUsd": 5.7407
         }
       }
     },
     "milhasbot-br": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "LA",
             "TP",
             "AD"
@@ -362,14 +470,20 @@
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "LA",
+        "TP",
+        "AD"
+      ],
       "verifiedCodes": [
         "LA",
         "TP",
         "AD"
       ],
+      "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-11T10:01:14.918Z",
+        "checkedAt": "2026-12-12T09:01:48.865Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/",
           "month": "2026-12",
@@ -389,34 +503,38 @@
           }
         },
         "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-06-2026%27&%40dataFinalCotacao=%2712-11-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-10",
-          "timestampBrasilia": "2026-12-10 13:06:31.341120",
-          "brlPerUsd": 5.7344
+          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-07-2026%27&%40dataFinalCotacao=%2712-12-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
+          "date": "2026-12-11",
+          "timestampBrasilia": "2026-12-11 13:09:20.232493",
+          "brlPerUsd": 5.7407
         }
       }
     },
     "accor-ecb": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "ACCOR"
           ],
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "ACCOR"
+      ],
       "verifiedCodes": [
         "ACCOR"
       ],
+      "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-11T10:01:14.918Z",
+        "checkedAt": "2026-12-12T09:01:48.865Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -424,21 +542,21 @@
         },
         "fx": {
           "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=jsondata&lastNObservations=1",
-          "date": "2026-12-10",
-          "usdPerEur": 1.0855
+          "date": "2026-12-11",
+          "usdPerEur": 1.082
         }
       }
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-11T10:01:14.918Z",
+      "checkedAt": "2026-12-12T09:01:48.865Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
         {
           "attempt": 1,
           "status": "ok",
-          "verifiedCodes": [
+          "extractedCodes": [
             "AS",
             "AC",
             "AA",
@@ -473,6 +591,38 @@
           "missingCodes": []
         }
       ],
+      "extractedCodes": [
+        "AS",
+        "AC",
+        "AA",
+        "NH",
+        "AV",
+        "BR",
+        "VS",
+        "AF",
+        "JL",
+        "B6",
+        "LH",
+        "SQ",
+        "BA",
+        "WN",
+        "UA",
+        "CX",
+        "DL",
+        "EK",
+        "EY",
+        "QF",
+        "TK",
+        "F9",
+        "SK",
+        "TG",
+        "AM",
+        "TP",
+        "MH",
+        "AI",
+        "HU",
+        "VN"
+      ],
       "verifiedCodes": [
         "AS",
         "AC",
@@ -505,33 +655,70 @@
         "HU",
         "VN"
       ],
+      "rejectedCodes": [],
       "missingCodes": []
     }
   },
   "changes": [
     {
       "code": "LA",
-      "before": 0.474909,
-      "after": 0.470843
+      "before": 0.470843,
+      "after": 0.470326
     },
     {
       "code": "AD",
-      "before": 0.299017,
-      "after": 0.296456
+      "before": 0.296456,
+      "after": 0.296131
     },
     {
       "code": "TP",
-      "before": 0.575892,
-      "after": 0.574386
+      "before": 0.574386,
+      "after": 0.574195
+    },
+    {
+      "code": "ACCOR",
+      "before": 2.171,
+      "after": 2.164
     }
   ],
   "failures": [
+    {
+      "source": "omaat",
+      "error": "Extracted valuations excluded by freshness or publisher checks",
+      "missingCodes": [],
+      "rejectedCodes": [
+        "AC",
+        "AF",
+        "AS",
+        "NH",
+        "AA",
+        "AV",
+        "BA",
+        "IB",
+        "EI",
+        "QR",
+        "AY",
+        "CX",
+        "DL",
+        "EK",
+        "EY",
+        "JL",
+        "B6",
+        "LH",
+        "SQ",
+        "WN",
+        "TK",
+        "UA",
+        "VS"
+      ]
+    },
     {
       "source": "points-frog-copa",
       "error": "Missing or unreadable valuation cells",
       "missingCodes": [
         "CM"
-      ]
+      ],
+      "rejectedCodes": []
     }
   ]
 }
