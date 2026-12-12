@@ -30,6 +30,7 @@
 import { readFileSync } from 'node:fs';
 import { resolveBank, resolvePartner } from './aliases.mjs';
 import { parseMDY } from './history.mjs';
+import { excludedCampaign, windowExpired, windowUpcoming } from './campaign-terms.mjs';
 
 // A live listing that reappears after this many days of absence is a NEW
 // bonus window, not the old one flickering (source outages make routes vanish
@@ -60,7 +61,7 @@ const REAPPEAR_GAP_DAYS = 7;
  *     still covers undated listings (Livelo publishes some with no end date),
  *     where there is no date to match on.
  */
-function sameWindow(e, endDate, todayIso) {
+function sameWindow(e, endDate, todayIso, startDate) {
   // Data de fim IGUAL é identidade, tenha ela passado ou não. A versão anterior
   // exigia `e.endDate >= todayIso` aqui, e isso produziu um runaway em
   // produção: quando a fonte continua listando um bônus já vencido (c1-av e
@@ -71,6 +72,11 @@ function sameWindow(e, endDate, todayIso) {
   // Emissor não roda duas promoções que expiram no mesmo dia; se a data bate,
   // é a mesma janela, e `endOf()` já a limita ao endDate real.
   if (e.endDate && endDate === e.endDate) return true;
+  // The issuer can extend an offer while its listing is unavailable. Its
+  // confirmed, overlapping start is stronger evidence than the polling gap.
+  if (startDate && endDate && e.startDate && e.endDate && !e.startDateConflict) {
+    return startDate <= e.endDate && e.startDate <= endDate;
+  }
   return dayDiff(e.lastSeen, todayIso) <= REAPPEAR_GAP_DAYS
     && !(e.endDate && e.endDate < todayIso);
 }
@@ -86,17 +92,20 @@ const validIsoDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.
  * byte is the data-loss mode this flag exists to prevent.
  */
 export function loadLedger(path) {
-  let text;
   try {
-    text = readFileSync(path, 'utf8');
-  } catch {
-    return { ok: true, windows: [] }; // no file yet: legitimate bootstrap
-  }
-  try {
-    const doc = JSON.parse(text);
-    if (!Array.isArray(doc.windows)) throw new Error('missing windows[]');
+    const doc = JSON.parse(readFileSync(path, 'utf8'));
+    if (doc.version !== 1 || !Array.isArray(doc.windows)) throw new Error('invalid observation ledger');
+    for (const row of doc.windows) {
+      if (!row || !row.bank || !row.code || row.id !== (row.bank + '-' + row.code).toLowerCase()
+          || !Number.isFinite(row.pct) || row.pct <= 0
+          || !validIsoDay(row.firstSeen) || !validIsoDay(row.lastSeen) || row.lastSeen < row.firstSeen
+          || ['startDate', 'endDate', 'startKnownAt'].some(key => row[key] != null && !validIsoDay(row[key]))) {
+        throw new Error('invalid observed campaign');
+      }
+    }
     return { ok: true, windows: doc.windows };
   } catch (e) {
+    if (e.code === 'ENOENT') return { ok: true, windows: [] }; // no file yet: legitimate bootstrap
     console.warn(`[observed] ledger at ${path} is unreadable (${e.message}) — will not touch it this run`);
     return { ok: false, windows: [] };
   }
@@ -117,13 +126,18 @@ export function loadLedger(path) {
  * @param {object|null} prevFeed the previously PUBLISHED feed (or null on a
  *   bootstrap run) — the source of the prospective `pred` stamp on new windows
  */
-export function updateLedger(windows, activeRoutes, todayIso, prevFeed = null) {
+export function updateLedger(windows, activeRoutes, observationDay, prevFeed = null, now = null) {
   const out = windows.map((w) => ({ ...w }));
   const prevById = new Map((prevFeed?.routes ?? []).map((r) => [r.id, r]));
   const asOf = prevFeed?.generatedAt ? prevFeed.generatedAt.slice(0, 10) : null;
-  const openMonth = Number(todayIso.slice(5, 7)) - 1;
   for (const r of activeRoutes) {
+    if (r.offerEvidence && r.offerEvidence.status !== 'observed') continue;
+    if (now && (windowExpired(r.active, now) || windowUpcoming(r.active, now))) continue;
     const end = r.active.endDate ?? null;
+    // A verified campaign can still be live one UTC day past its local date.
+    // Bound its day-granular sighting at the issuer's closing day.
+    const todayIso = now && end && end < observationDay ? end : observationDay;
+    const openMonth = Number(todayIso.slice(5, 7)) - 1;
     const start = r.offerEvidence?.status === 'observed' && validIsoDay(r.active.startDate)
       && r.active.startDate <= todayIso && (!end || r.active.startDate <= end) ? r.active.startDate : null;
     // Data de fim no passado não é bônus vivo, é a fonte atrasada em remover a
@@ -131,13 +145,13 @@ export function updateLedger(windows, activeRoutes, todayIso, prevFeed = null) {
     // também, em vez de arquivar um avistamento que não aconteceu. Inclusivo:
     // um bônus que termina HOJE ainda é transferível hoje.
     if (end && end < todayIso) continue;
-    const e = out.find((w) => w.id === r.id && sameWindow(w, end, todayIso));
+    const e = out.find((w) => w.id === r.id && sameWindow(w, end, todayIso, start));
     if (e) {
       if (todayIso > e.lastSeen) e.lastSeen = todayIso;
       if (r.active.pct > e.pct) e.pct = r.active.pct;
       if (end) e.endDate = end;
       if (start && !e.startDate) { e.startDate = start; e.startKnownAt = todayIso; }
-      else if (start && e.startDate !== start) e.startDateConflict = true;
+      else if (start && e.startDate !== start && start < e.startDate) e.startDateConflict = true;
       // never touch e.pred: hindsight must not overwrite the prospective record
     } else {
       const entry = { id: r.id, bank: r.bank, code: r.code, pct: r.active.pct, firstSeen: todayIso, lastSeen: todayIso };
@@ -185,6 +199,7 @@ export function toRawWindows(windows, fmRaw = []) {
   const out = [];
   for (const w of windows) {
     const end = endOf(w);
+    if (excludedCampaign(w.id, end, w.pct)) continue;
     const covered = (fmById.get(w.id) ?? []).some((f) => !(end < f.start || w.firstSeen > f.end));
     if (covered) continue;
     // bank/code round-trip through the resolvers by construction (codes are

@@ -145,10 +145,12 @@ test('Capital One’s verified Copa extension resolves only the superseded launc
   for (const entries of [[terms, listing], [listing, terms]]) {
     const route = routeAt(entries, '2026-11-26');
     assert.equal(route.offerEvidence.status, 'observed');
-    assert.deepEqual(route.active, { pct: 30, startDate: '2026-11-02', endDate: '2026-12-31' });
+    assert.deepEqual(route.active, { pct: 30, startDate: '2026-11-02', endDate: '2026-12-31',
+      terms: { endsAt: '2026-12-31T23:59:00-05:00', url: terms.campaignUrl } });
     assert.ok(route.offerEvidence.observations.some(o => o.url.endsWith('/Capital-One-Copa-updated-transfer-bonus-900x264.png')));
     assert.equal(routeAt(entries, '2026-12-02').active?.pct, 30);
-    assert.equal(routeAt(entries, '2027-01-01').active, undefined);
+    assert.equal(routeAt(entries, '2027-01-01T04:59:59Z').active.pct, 30);
+    assert.equal(routeAt(entries, '2027-01-01T05:00:00Z').active, undefined);
   }
   assert.equal(parseHistory($.html())[0].endDateRaw, terms.endDateRaw);
   for (const changed of [launch.replace('30%', '35%'), launch.replace('11/02/26', '11/20/26'),

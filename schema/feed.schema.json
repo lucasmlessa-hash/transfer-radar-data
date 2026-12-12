@@ -128,7 +128,6 @@
           ],
           "additionalProperties": false,
           "properties": {
-            "terms": { "$ref": "#/$defs/officialTerms" },
             "pct": {
               "type": "number"
             },
@@ -140,7 +139,40 @@
               "type": "string",
               "format": "date",
               "description": "Optional: when the window opened. Lets the client tell a bonus that started today from one running for weeks."
+            },
+            "campaignId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable campaign identity from the prospective observation ledger."
+            },
+            "terms": { "$ref": "#/$defs/officialTerms" },
+            "campaignStartDate": {
+              "type": "string",
+              "format": "date",
+              "description": "Original canonical start, preserved across overlapping extensions and republications."
+            },
+            "firstKnownAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Earliest ledger observation or announcement for this campaign; never later than feed.generatedAt."
             }
+          },
+          "dependentRequired": {
+            "campaignId": [
+              "campaignStartDate",
+              "firstKnownAt",
+              "startDate"
+            ],
+            "campaignStartDate": [
+              "campaignId",
+              "firstKnownAt",
+              "startDate"
+            ],
+            "firstKnownAt": [
+              "campaignId",
+              "campaignStartDate",
+              "startDate"
+            ]
           }
         },
         "ended": {
@@ -235,7 +267,6 @@
           ],
           "additionalProperties": false,
           "properties": {
-            "terms": { "$ref": "#/$defs/officialTerms" },
             "pct": {
               "type": "number"
             },
@@ -246,9 +277,42 @@
             "endDate": {
               "type": "string",
               "format": "date"
+            },
+            "campaignId": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable campaign identity from the prospective observation ledger."
+            },
+            "terms": { "$ref": "#/$defs/officialTerms" },
+            "campaignStartDate": {
+              "type": "string",
+              "format": "date",
+              "description": "Original canonical start, preserved across overlapping extensions and republications."
+            },
+            "firstKnownAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Earliest ledger observation or announcement for this campaign; never later than feed.generatedAt."
             }
           },
-          "description": "Announced but not yet running. Mutually exclusive with `active` \u2014 the source table lists current AND upcoming bonuses, and treating an unstarted one as live tells the user to transfer for nothing."
+          "description": "Announced but not yet running. Mutually exclusive with `active` \u2014 the source table lists current AND upcoming bonuses, and treating an unstarted one as live tells the user to transfer for nothing.",
+          "dependentRequired": {
+            "campaignId": [
+              "campaignStartDate",
+              "firstKnownAt",
+              "startDate"
+            ],
+            "campaignStartDate": [
+              "campaignId",
+              "firstKnownAt",
+              "startDate"
+            ],
+            "firstKnownAt": [
+              "campaignId",
+              "campaignStartDate",
+              "startDate"
+            ]
+          }
         },
         "forecast": {
           "type": "object",

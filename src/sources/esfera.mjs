@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import { brazilianDate } from './br-dates.mjs';
 
 // DOM verified against the live site on 2026-07-24.
 //
@@ -29,20 +30,20 @@ const PARTNER = /a\s+marca\s+(?:d[aeo]s?\s+)?(.+?)\s+e\s+o\s+bot[ãa]o/i;
 // deliberately lists the Portuguese verb forms rather than a "transfer" stem.
 const TRANSFER_CTA = /transferir|transfira|transfer[êe]ncia/i;
 
+// A successful HTTP response can still be missing the entire carousel.
+// Retry that case; a visible transfer banner must be parsed, never reported empty.
+function listingStatus(html) {
+  const $ = cheerio.load(html);
+  if ($('img[alt]').toArray().some(el => TRANSFER_CTA.test($(el).attr('alt') ?? ''))) return 'offers';
+  const shopping = $('.carousel-item img[alt]').toArray().some(el => /pontos|compre|resgat/i.test($(el).attr('alt') ?? ''));
+  return shopping ? 'empty' : 'unreadable';
+}
+
 export const source = {
   id: 'esfera',
   url: 'https://www.esfera.com.vc/',
-
-  // Zero campaigns is healthy only when the advertised carousel is present
-  // and has readable shopping/redemption copy. Any transfer campaign signal
-  // makes zero suspicious (e.g. a new date/percentage format), not success.
-  isValidEmpty(html) {
-    const $ = cheerio.load(html);
-    const banners = $('.carousel-item img[alt]');
-    const alts = banners.map((_, el) => $(el).attr('alt') ?? '').get();
-    if (!alts.some(alt => /pontos|compre|resgat/i.test(alt))) return false;
-    return !$('img[alt]').toArray().some(el => TRANSFER_CTA.test($(el).attr('alt') ?? ''));
-  },
+  hasListing: html => listingStatus(html) !== 'unreadable',
+  isValidEmpty: html => listingStatus(html) === 'empty',
 
   async parse(html) {
     const $ = cheerio.load(html);
@@ -58,7 +59,7 @@ export const source = {
 
       const slug = $(el).closest('a[href*="/p/"]').attr('href')?.split('/')[2];
       const partnerName = alt.match(PARTNER)?.[1]?.trim() || slug?.replace(/-/g, ' ') || '';
-      const endDateRaw = alt.match(END_DATE)?.[1] ?? '';
+      const endDateRaw = brazilianDate(alt.match(END_DATE)?.[1]);
 
       if (!partnerName || !endDateRaw) {
         out.coverageComplete = false;

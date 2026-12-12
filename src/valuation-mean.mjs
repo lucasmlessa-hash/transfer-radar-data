@@ -9,6 +9,15 @@ const realDay = day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day
 export function applyPointValuations(doc, collected, today, report) {
   doc.airlineValueMeta ??= {};
   const verified = new Set();
+  // Only the publisher whose observation passed the date and currency checks
+  // gets credit. A cached price or a different publisher cannot verify it.
+  const accepted = new Map(collected.map(({ source }) => [source.id, new Set()]));
+  function accept(source, codes) {
+    for (const code of codes) {
+      verified.add(code);
+      accepted.get(source.id).add(code);
+    }
+  }
   const groups = new Map();
   for (const { source, parsed } of collected) {
     for (const code of source.codes) {
@@ -32,7 +41,7 @@ export function applyPointValuations(doc, collected, today, report) {
             (previous?.method !== 'official-fx' || next.asOf >= previous.asOf)) {
           meta = {source: quote.source.url, ...next};
           value = quote.parsed.values.ACCOR;
-          verified.add(key);
+          accept(quote.source, codes);
         }
       }
       if (!meta && previous?.method === 'official-fx' && dayAfter(previous.asOf,7) >= today) continue;
@@ -57,7 +66,7 @@ export function applyPointValuations(doc, collected, today, report) {
         if (prior && prior.source !== source.url && prior.asOf === asOf) continue;
         pool.set(publisher,{name:source.name, source:source.url, value:parsed.values[code], asOf, checkedOn, validUntil});
         if (extra?.currency === 'BRL') nativeMeta = extra;
-        for (const c of codes) verified.add(c);
+        accept(source, codes);
       }
       const sources = [...pool.values()].sort((a,b) => a.name.localeCompare(b.name, 'en'));
       if (sources.length) {
@@ -84,4 +93,5 @@ export function applyPointValuations(doc, collected, today, report) {
     }
   }
   report.verified = verified.size;
+  return accepted;
 }

@@ -43,9 +43,9 @@ const MAX_FORECAST_ROUTES = 120;
 // the em dash the client already renders for unknown values. An honest blank
 // beats an invented "INSTANT" that makes someone miss a transfer deadline.
 const UNKNOWN_TIME = '—';
-const TRANSFER_TIMES = JSON.parse(
+const { transferTimes: TRANSFER_TIMES = {}, directory: DIRECTORY } = JSON.parse(
   readFileSync(new URL('../sample/partners.json', import.meta.url), 'utf8'),
-).transferTimes ?? {};
+);
 
 const transferTime = (bank, code) => TRANSFER_TIMES[bank]?.[code] ?? UNKNOWN_TIME;
 
@@ -129,6 +129,50 @@ export function parseEndDate(raw, now = new Date()) {
   return null;
 }
 
+// Only the originating account determines the relevant market. The destination
+// region can describe the partner airline and must never select the bank.
+function supportedMarket(raw, bank, code) {
+  const region = raw.originRegion?.trim();
+  if (region) return ['LIV','ESF'].includes(bank) ? /^(br|bra[sz]il)$/i.test(region)
+    : /^(u\.?s\.?(?:a\.?)?|united states(?: of america)?)$/i.test(region);
+  if (raw.sourceId !== 'awardwallet') return true;
+  // AW omits region labels on some domestic rows. Without one, require the
+  // known direct relationship. New/unknown pairs remain in the review list.
+  const directory = DIRECTORY[bank];
+  return [directory?.air, directory?.hotel].some(rows => rows?.some(([name]) => resolvePartner(name) === code));
+}
+
+function publicUrl(value) {
+  try {
+    const u = new URL(value);
+    return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : null;
+  } catch { return null; }
+}
+
+// Only transmit times actually published by the issuer.
+function localTerms(raw, url, start, end) {
+  if (!['livelo','esfera'].includes(raw.sourceId) || !end || !url?.startsWith('https://')) return;
+  return {
+    url,
+    ...(start && raw.startTime ? { startsAt: start + 'T' + raw.startTime + ':00-03:00' } : {}),
+    ...(raw.endTime ? { endsAt: end + 'T' + raw.endTime + ':00-03:00' } : {}),
+  };
+}
+
+function campaignPeriod(raw, now) {
+  const start = parseEndDate(raw.startDateRaw, now);
+  const end = parseEndDate(raw.endDateRaw, now);
+  const invalid = Boolean((raw.startDateRaw && !start) || (start && end && (
+    start > end || (start === end && raw.startTime && raw.endTime && raw.startTime > raw.endTime)
+  )));
+  return { start, end, invalid };
+}
+
+// Undated offers are counted separately by the publisher.
+export function invalidCampaignDates(raw, now) {
+  return campaignPeriod(raw, now).invalid;
+}
+
 /**
  * @param {Array<{bankName:string, partnerName:string, pct:number, endDateRaw:string, sourceUrl:string}>} rawBonuses
  * @param {Date} now
@@ -138,120 +182,80 @@ export function parseEndDate(raw, now = new Date()) {
  */
 export function normalize(rawBonuses, now = new Date(), history = deriveHistory(now)) {
   const unmapped = [];
-  const byId = new Map(); // id -> { route: {..., pct, endDate}, sourceUrls: Set }
-  const observationsById = new Map();
-  const safeUrl = value => { try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) && !u.username && !u.password ? u.href : null; } catch { return null; } };
-  const campaignRank = (r) => {
-    if (!r.endDate) return 0;
-    const window = campaignWindow(r.id, r.pct, r.startDate, r.endDate);
-    return windowExpired(window, now) ? 1 : windowUpcoming(window, now) ? 2 : 3;
-  };
-
+  const byId = new Map();
   for (const raw of rawBonuses) {
-    const bankCode = resolveBank(raw.bankName);
-    const airCode = resolvePartner(raw.partnerName);
-    if (!bankCode || !airCode) {
-      unmapped.push({
-        ...raw,
-        reason: !bankCode ? `unknown bank "${raw.bankName}"` : `unknown partner "${raw.partnerName}"`,
-      });
+    const bank = resolveBank(raw.bankName);
+    const code = resolvePartner(raw.partnerName);
+    if (!bank || !code || !supportedMarket(raw, bank, code)) {
+      const reason = !bank ? 'unknown bank "' + raw.bankName + '"'
+        : !code ? 'unknown partner "' + raw.partnerName + '"'
+          : 'unknown bank market for this route: ' + (raw.originRegion || 'unspecified');
+      unmapped.push({ ...raw, reason });
       continue;
     }
-
-    const id = `${bankCode.toLowerCase()}-${airCode.toLowerCase()}`;
-    const endDate = parseEndDate(raw.endDateRaw, now);
-    let startDate = parseEndDate(raw.startDateRaw, now);
-    const existing = byId.get(id);
-    // Two listings of the same campaign are corroboration. Missing a start
-    // date in one must not erase the explicit future start in the other.
-    if (existing && existing.route.pct === raw.pct && existing.route.endDate === endDate) {
-      startDate ||= existing.route.startDate;
-      existing.route.startDate ||= startDate;
-    }
-
-    // Current observations beat expired/undated rows regardless of percentage.
-    // Only compare bonuses within the same temporal state.
-    const rank = campaignRank({ id, pct: raw.pct, endDate, startDate });
-    const url = safeUrl(raw.campaignUrl) || safeUrl(raw.sourceUrl);
-    if (url) {
-      const observation = {
-        sourceId: raw.sourceId || new URL(url).hostname, url, pct: raw.pct,
-        ...(startDate ? { startDate } : {}), ...(endDate ? { endDate } : {}),
-        bonusKind: ['fixed', 'up_to'].includes(raw.bonusKind) ? raw.bonusKind : 'unknown',
-        ...(raw.conditionsText ? { conditionsText: String(raw.conditionsText).slice(0, 600) } : {}),
-      };
-      const values = observationsById.get(id) ?? [];
-      values.push({ rank, observation }); observationsById.set(id, values);
-    }
-    const previousRank = existing ? campaignRank(existing.route) : -1;
-    if (existing && (previousRank > rank || (previousRank === rank && existing.route.pct >= raw.pct))) {
-      existing.sourceUrls.add(raw.sourceUrl);
+    const id = bank.toLowerCase() + '-' + code.toLowerCase();
+    const { start, end, invalid } = campaignPeriod(raw, now);
+    if (invalid) {
+      unmapped.push({ ...raw, reason: 'invalid campaign dates' });
       continue;
     }
-
-    const h = history.get(id);
-    const route = {
-      id,
-      bank: bankCode,
-      airline: partnerDisplayName(airCode),
-      code: airCode,
-      time: transferTime(bankCode, airCode),
-      typical: h?.typical ?? '—',
-      mp: h?.mp ?? NO_HISTORY_MP,
-      p2: h?.p2 ?? NO_HISTORY_MP,
-      // absent, not zeroed, when the archive cannot support the estimate —
-      // see history.mjs; the client omits the card rather than showing 0%
-      ...(h?.wait === undefined ? {} : { wait: h.wait }),
-      ...(h?.forecast ? { forecast: h.forecast } : {}),
-      hist: h?.hist ?? [],
-      pct: raw.pct,
-      endDate,
-      startDate,
-      // Stripped below like pct/endDate: a route that has a bonus running now
-      // must not also advertise the previous one as just-ended (CONTRACT.md).
-      ended: h?.ended,
-    };
-
-    const sourceUrls = existing ? existing.sourceUrls : new Set();
-    sourceUrls.add(raw.sourceUrl);
-    byId.set(id, { route, sourceUrls });
+    if (!byId.has(id)) byId.set(id, []);
+    byId.get(id).push({ raw, bank, code, start, end, url: publicUrl(raw.campaignUrl) || publicUrl(raw.sourceUrl) });
   }
 
   const routes = [];
   const sourceUrlsById = {};
-  for (const [id, { route, sourceUrls }] of byId) {
-    const { pct, endDate, startDate, ended, ...rest } = route;
-    const out = { ...rest };
-    const observations = [...new Map((observationsById.get(id) ?? [])
-      .filter(o => o.rank === campaignRank(route))
+  for (const [id, rows] of byId) {
+    // Resolve the start before ranking. Missing start information must never
+    // turn an announced bonus into an active one, even if percentages differ.
+    const candidates = rows.map(({ raw, start, end, url }) => {
+      const known = rows.find(row => end && row.end === end && row.start);
+      const first = start || known?.start;
+      const window = campaignWindow(id, raw.pct, first, end, localTerms(raw, url, first, end));
+      const rank = !end ? 0 : windowExpired(window, now) ? 1 : windowUpcoming(window, now) ? 2 : 3;
+      const observation = url && {
+        sourceId: raw.sourceId || new URL(url).hostname, url, pct: raw.pct,
+        ...(start ? { startDate: start } : {}), ...(end ? { endDate: end } : {}),
+        bonusKind: ['fixed', 'up_to'].includes(raw.bonusKind) ? raw.bonusKind : 'unknown',
+        ...(raw.conditionsText ? { conditionsText: String(raw.conditionsText).slice(0, 600) } : {}),
+      };
+      return { window, rank, observation };
+    });
+    const { window, rank } = candidates.reduce((a, b) =>
+      b.rank > a.rank || (b.rank === a.rank && b.window.pct > a.window.pct) ? b : a);
+    const { bank, code } = rows[0];
+    const h = history.get(id);
+    const out = {
+      id, bank, airline: partnerDisplayName(code), code,
+      time: transferTime(bank, code),
+      typical: h?.typical ?? '—',
+      mp: h?.mp ?? NO_HISTORY_MP,
+      p2: h?.p2 ?? NO_HISTORY_MP,
+      ...(h?.wait === undefined ? {} : { wait: h.wait }),
+      ...(h?.forecast ? { forecast: h.forecast } : {}),
+      hist: h?.hist ?? [],
+    };
+    const observations = [...new Map(candidates
+      .filter(o => o.observation && (o.rank === rank || (o.window.endDate && o.window.endDate === window.endDate)))
       .map(o => [JSON.stringify(o.observation), o.observation])).values()];
     if (observations.length) {
       const disagrees = key => new Set(observations.map(o => o[key]).filter(v => v != null && v !== 'unknown')).size > 1;
-      out.offerEvidence = { status: ['pct', 'startDate', 'endDate', 'bonusKind'].some(disagrees) ? 'conflict' : 'observed', checkedAt: now.toISOString(), observations };
+      const conflict = ['pct', 'startDate', 'endDate', 'bonusKind'].some(disagrees);
+      out.offerEvidence = { status: conflict ? 'conflict' : 'observed', checkedAt: now.toISOString(), observations };
     }
-    // unparseable/missing end date -> published WITHOUT `active` (forecast
-    // row, never a phantom live deal). A source still listing the route but
-    // with no parseable date is exactly when `ended` earns its keep.
-    //
-    // A start date in the FUTURE is the third case, and it is the dangerous
-    // one: Frequent Miler's table is "Current AND UPCOMING", so a bonus can sit
-    // there for days before it exists. Calling that `active` told users to
-    // transfer into a bonus that would pay nothing. It ships as `upcoming`
-    // instead — worth showing, since knowing a +100% lands on the 1st is the
-    // most actionable thing this app can say, but never as "live now".
-    const window = campaignWindow(id, pct, startDate, endDate);
-    if (endDate && windowExpired(window, now)) {
-      const latest = ended?.endedAt > endDate ? ended : { pct, endedAt: endDate };
+    if (rank === 3) {
+      out.active = window;
+      // The just-extended campaign may already appear in the archive under
+      // its previous deadline. Keep older, non-overlapping campaigns intact.
+      out.hist = out.hist.filter(item => !(item.endDate && (item.endDate === window.endDate ||
+        (window.startDate && item.startDate <= window.endDate && window.startDate <= item.endDate))));
+    } else if (rank === 2) out.upcoming = window;
+    else if (rank === 1) {
+      const latest = h?.ended?.endedAt > window.endDate ? h.ended : { pct: window.pct, endedAt: window.endDate };
       if (now.getTime() - Date.parse(latest.endedAt) <= 30 * 86400000) out.ended = latest;
-    }
-    else if (endDate && windowUpcoming(window, now)) out.upcoming = window;
-    // startDate viaja junto no `active` quando a fonte publica: é o que deixa o
-    // cliente saber que a campanha começou HOJE. Sem isso, "ENDS IN 27D" não
-    // distingue um bônus que abriu agora de um que já corre há três semanas.
-    else if (endDate) out.active = window;
-    else if (ended) out.ended = ended;
+    } else if (h?.ended) out.ended = h.ended;
     routes.push(out);
-    sourceUrlsById[id] = [...sourceUrls];
+    sourceUrlsById[id] = [...new Set(rows.map(({raw}) => raw.sourceUrl))];
   }
 
   // Forecast rows: routes with real archived history but no bonus running

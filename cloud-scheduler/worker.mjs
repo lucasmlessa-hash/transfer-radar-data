@@ -3,7 +3,7 @@
 const REPOSITORY = 'lucasmlessa-hash/transfer-radar-data';
 const WORKFLOW = 'refresh-br-ratios.yml';
 const FEED_WORKFLOW = 'build-feed.yml';
-const FEED_ONLY_HOURS = [1, 5, 13, 17, 21];
+const FEED_ONLY_HOURS = [0, 5, 13, 17, 21];
 const FEED_URL = 'https://lucasmlessa-hash.github.io/transfer-radar-data/feed.json';
 const API = `https://api.github.com/repos/${REPOSITORY}/actions/workflows`;
 
@@ -90,12 +90,14 @@ export async function runScheduled(scheduledTime, env, fetcher = fetch) {
       return { status: 'recovery-dispatched', reason: error.message };
     }
   }
+  const nextHour = [...FEED_ONLY_HOURS, 9, 24].sort((a,b)=>a-b).find(h=>h>hour);
+  const cycleEnd = since + (nextHour-hour)*3600000;
   const covered = data.workflow_runs.some(run => {
     const started = startedAt(run);
     if (run.head_branch !== 'main' || !Number.isFinite(started)) return false;
     // Duplicate delivery retains the original scheduledTime, even if the run
     // only started later. Recognize its whole cycle without covering the next.
-    if (feedOnly ? started >= since + 4 * 3600000 : started > scheduledTime + 5 * 60000) return false;
+    if (feedOnly ? started >= cycleEnd : started > scheduledTime + 5 * 60000) return false;
     // A stale queued job must not suppress the next collection forever.
     const active = ['queued', 'in_progress', 'waiting', 'pending', 'requested'].includes(run.status)
       && started >= scheduledTime - 2 * 3600000;

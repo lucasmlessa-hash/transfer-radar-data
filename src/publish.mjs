@@ -2,7 +2,7 @@
 // Parse -> normalize -> validate -> publish, with a fail-safe: invalid or
 // mostly-failed source data never overwrites out/feed.json.
 
-import { mkdirSync, readFileSync, writeFileSync, rmSync, renameSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -11,16 +11,18 @@ import { source as frequentmiler } from './sources/frequentmiler.mjs';
 import { source as awardwallet } from './sources/awardwallet.mjs';
 import { source as livelo } from './sources/livelo.mjs';
 import { source as esfera } from './sources/esfera.mjs';
-import { windowExpired } from './campaign-terms.mjs';
-import { normalize, parseEndDate } from './normalize.mjs';
+import { excludedCampaign, windowExpired } from './campaign-terms.mjs';
+import { resolvePartner } from './aliases.mjs';
+import { invalidCampaignDates, normalize, parseEndDate } from './normalize.mjs';
 import { recordHistory, rawHistory } from './history.mjs';
-import {fitRecurrenceForecast,predictRecurrenceForecast,predictMonthlyRecurrenceForecast} from './recurrence-forecast.mjs';
+import {fitRecurrenceForecast,prepareCampaigns,predictRecurrenceForecast,predictMonthlyRecurrenceForecast} from './recurrence-forecast.mjs';
 import {fitPooledForecast,predictPooledForecast,derivePooledHistory} from './pooled-forecast.mjs';
 import { loadLedger, updateLedger, toRawWindows, toRecurrenceWindows } from './observed.mjs';
-import { DIRECTORY_SOURCES, mergeDirectory } from './sources/partner-directory.mjs';
+import { DIRECTORY_SOURCES, directoryIncomplete, mergeDirectory } from './sources/partner-directory.mjs';
 import { fetchPage, PUBLIC_CLIENT_USER_AGENT } from './fetch-page.mjs';
 import { validatePartners } from '../scripts/validate-feed.mjs';
-import { loadForecastRecords, updateForecastRecords, summarizeForecastRecords, forecastHistoryReport, confirmForecastPublication, serializeForecastRecords } from './forecast-records.mjs';
+import { updateForecastRecords, summarizeForecastRecords, forecastHistoryReport, confirmForecastPublication, withCampaignProvenance } from './forecast-records.mjs';
+import { loadForecastStore, saveForecastStore } from './forecast-store.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..');
@@ -35,11 +37,50 @@ const SOURCES = [frequentmiler, awardwallet, livelo, esfera];
 const CLIFF_MAX_DROP = 0.5;
 const CLIFF_MIN_PREV_ROUTES = 4;
 
+// The FM archive is the training population. Live listings and the observations
+// ledger alone can still converge numerically, with almost no exposure. Check
+// resolved campaigns *before* adding either of those sets or carrying routes.
+// The live floor follows test/archive-coverage.test.mjs. Small offline fixtures
+// may model as few as two campaigns, but the drop guard applies to both.
+const MIN_ARCHIVE_WINDOWS = 220;
+function archiveHealth(archive, now, source, previous, fixtures, archiveComplete) {
+  const entries = prepareCampaigns(archive, now).length;
+  const minimum = Math.max(fixtures ? 2 : MIN_ARCHIVE_WINDOWS,
+    Math.ceil((previous?.entries ?? 0) * (1 - CLIFF_MAX_DROP)));
+  const status = source.status === 'failed' || !entries ? 'failed'
+    : source.status !== 'ok' || !archiveComplete || entries < minimum ? 'degraded' : 'ok';
+  const checkedAt = now.toISOString();
+  const lastSuccessAt = status === 'ok' ? checkedAt : previous?.lastSuccessAt;
+  return { status, checkedAt, entries, ...(lastSuccessAt ? {lastSuccessAt} : {}),
+    ...(status === 'ok' ? {} : { error: source.status !== 'ok'
+      ? 'Forecasts paused: Frequent Miler collection incomplete'
+      : !archiveComplete ? 'Forecasts paused: Frequent Miler archive rows incomplete'
+      : `Forecasts paused: only ${entries} archived campaigns (minimum ${minimum})` }) };
+}
+
+// These fields describe the last original model run. Never copy an offer,
+// evidence timestamp or new announcement over the current observation.
+function retainForecast(route, previous) {
+  if (!previous) return;
+  for (const key of ['mp','p2','typical','hist','wait','forecast','nextCampaignForecast','monthlyCampaignForecast']) {
+    if (previous[key] !== undefined) route[key] = previous[key];
+  }
+}
+
+function pauseForecasts(archive, previous, reason) {
+  archive.status = 'failed';
+  archive.error = 'Forecasts paused: ' + reason;
+  delete archive.lastSuccessAt;
+  if (previous?.lastSuccessAt) archive.lastSuccessAt = previous.lastSuccessAt;
+}
+
 async function fetchHtml(src, fixtures, fixturesDir) {
   if (fixtures) {
     return readFileSync(path.join(fixturesDir, `${src.id}.html`), 'utf8');
   }
-  return fetchPage(src.url);
+  // When a source can distinguish a complete empty listing from a shell,
+  // let the existing bounded request policy retry the shell as well.
+  return fetchPage(src.url, { ok: src.hasListing });
 }
 
 // Runs the plan-001 validator (scripts/validate-feed.mjs) in-process on the
@@ -105,6 +146,10 @@ export async function runPipeline({
   const failedSources = [];
   const entryCounts = {};
   const sourceHealth = {};
+  let archiveComplete = false;
+  // A fetch can throw before the parser replaces its in-process history.
+  recordHistory(frequentmiler.id, []);
+  recordHistory('observed', []);
 
   for (const src of SOURCES) {
     entryCounts[src.id] = 0;
@@ -116,6 +161,7 @@ export async function runPipeline({
     try {
       const html = await fetchHtml(src, fixtures, fixturesDir);
       const entries = (await src.parse(html, {
+        now,
         loadPage: async (url) => {
           if (fixtures) {
             const sku = new URL(url).pathname.split('/').pop();
@@ -124,6 +170,7 @@ export async function runPipeline({
           return fetchPage(url);
         },
       })) ?? [];
+      if (src === frequentmiler) archiveComplete = entries.archiveComplete !== false;
       entryCounts[src.id] = entries.length;
       health.entries = entries.length;
       const undated = entries.filter(entry => !parseEndDate(entry.endDateRaw, now));
@@ -141,8 +188,9 @@ export async function runPipeline({
         failedSources.push(src.id);
         continue;
       }
-      health.status = undated.length || entries.coverageComplete === false ? 'degraded' : 'ok';
-      if (entries.coverageComplete === false) health.error = 'One or more offer rows could not be parsed completely';
+      const incomplete = entries.coverageComplete === false || entries.some(entry => invalidCampaignDates(entry, now));
+      health.status = undated.length || incomplete ? 'degraded' : 'ok';
+      if (incomplete) health.error = 'One or more offer rows could not be parsed completely';
       if (health.status === 'ok') health.lastSuccessAt = now.toISOString();
       raw.push(...entries);
     } catch (e) {
@@ -151,7 +199,8 @@ export async function runPipeline({
       failedSources.push(src.id);
     }
   }
-  const sourcesOk = SOURCES.length - failedSources.length;
+  const sourcesOk = SOURCES.length - failedSources.length; // compatibility: includes partial reads
+  const sourcesHealthy = SOURCES.filter(src => sourceHealth[src.id].status === 'ok').length;
 
   if (failedSources.length / SOURCES.length > 0.5) {
     const reason = `${failedSources.length}/${SOURCES.length} sources failed (>50%): ${failedSources.join(', ')}`;
@@ -159,39 +208,48 @@ export async function runPipeline({
     return { ok: false, reason };
   }
 
-  // Feed the self-archived ledger into history BEFORE normalize derives it.
-  // Order matters: the FM source records its archive during parse (above), and
-  // toRawWindows dedupes against exactly that, so a window FM also archived is
-  // counted once. An unreadable ledger contributes nothing and (crucially) is
-  // never overwritten below.
   const ledger = ledgerPath ? loadLedger(ledgerPath) : { ok: false, windows: [] };
-  // Always re-record, even with nothing to feed: the history store is
-  // replace-by-source, so an unconditional call is what clears a previous
-  // in-process run's observed windows instead of leaking them into this one.
-  recordHistory('observed', []);
   const archivedRaw = rawHistory();
-  const observedRaw = ledger.ok ? toRawWindows(ledger.windows, archivedRaw) : [];
-  recordHistory('observed', observedRaw);
-  if (ledger.windows.length) {
-    console.log(`[observed] ledger: ${ledger.windows.length} window(s), ${observedRaw.length} feeding history after FM dedupe`);
+  const previousArchive = previous?.health?.sources?.['forecast-archive'];
+  const archive = archiveHealth(archivedRaw, now, sourceHealth.frequentmiler, previousArchive, fixtures, archiveComplete);
+  const priorForecasts = previous?.routes?.some(r => r.forecast || r.monthlyCampaignForecast || r.nextCampaignForecast);
+  // Missing is a valid bootstrap only before the first issuance. Never start
+  // a replacement evaluation population over a previously published series.
+  const prospective = forecastLedgerPath ? loadForecastStore(forecastLedgerPath) : null;
+  if (priorForecasts && prospective?.ok && !prospective.state.records.length) prospective.ok = false;
+  if (prospective && !prospective.ok) pauseForecasts(archive, previousArchive, 'forecast ledger missing or unreadable');
+  else if (ledgerPath && !ledger.ok) pauseForecasts(archive, previousArchive, 'observation ledger unreadable');
+  let model, legacyModel, history = new Map();
+  if (archive.status === 'ok') {
+    // Never turn first discovery into a verified campaign start. Legacy
+    // calendar-overlap models keep their own historical interpretation.
+    const mdy = iso => { const [year,month,day]=iso.split('-');return `${Number(month)}/${Number(day)}/${year}`; };
+    const currentStarts = normalize(raw,now,new Map()).routes
+      .filter(r=>r.active?.startDate && r.offerEvidence?.status==='observed')
+      .map(r=>({bankName:r.bank,partnerName:r.airline,pct:r.active.pct,
+        startDateRaw:mdy(r.active.startDate),endDateRaw:mdy(r.active.endDate),knownAt:now.toISOString()}));
+    const recurrenceRaw = [...archivedRaw,...(ledger.ok?toRecurrenceWindows(ledger.windows,archivedRaw):[]),...currentStarts];
+    model = fitRecurrenceForecast(recurrenceRaw,now);
+    if (!model.diagnostics.converged || !model.coefficients) {
+      pauseForecasts(archive, previousArchive, 'recurrence fit unavailable');
+    } else {
+      const historical = [...archivedRaw,...(ledger.ok?toRawWindows(ledger.windows, archivedRaw):[])];
+      legacyModel = fitPooledForecast(historical,now);
+      history = derivePooledHistory(historical,now,legacyModel);
+    }
   }
-
-  // A listing's discovery date is not a verified campaign start. Keep those
-  // legacy display records, but train recurrence only on explicit start dates.
-  const mdy = iso => { const [year,month,day]=iso.split('-');return `${Number(month)}/${Number(day)}/${year}`; };
-  const currentStarts = normalize(raw,now,new Map()).routes
-    .filter(r=>r.active?.startDate && r.offerEvidence?.status==='observed')
-    .map(r=>({bankName:r.bank,partnerName:r.airline,pct:r.active.pct,
-      startDateRaw:mdy(r.active.startDate),endDateRaw:mdy(r.active.endDate),knownAt:now.toISOString()}));
-  const recurrenceRaw = [...archivedRaw,...(ledger.ok?toRecurrenceWindows(ledger.windows,archivedRaw):[]),...currentStarts];
-  const model = fitRecurrenceForecast(recurrenceRaw,now);
-  if(model.diagnostics.converged===false) return {ok:false,reason:'Recurrence model did not converge; previous feed preserved'};
-  // Older installed clients validate calendar windows strictly. Keep their
-  // forecast and wait contract intact; updated clients opt into the new field.
-  const legacyModel = fitPooledForecast(rawHistory(),now);
-  const history = derivePooledHistory(rawHistory(),now,legacyModel);
+  // A live-only diagnostic run may have no archive and no forecast consumer.
+  // Every scheduled build passes forecastLedgerPath, including on bootstrap.
+  if (forecastLedgerPath || archivedRaw.length || previousArchive || priorForecasts)
+    sourceHealth['forecast-archive'] = archive;
+  const frozen = archive.status !== 'ok';
+  const previousById = new Map((previous?.routes ?? []).map(r => [r.id,r]));
   const { routes: candidateRoutes, unmapped } = normalize(raw, now,history);
   for (const route of candidateRoutes) {
+    if (frozen) {
+      retainForecast(route, previousById.get(route.id));
+      continue;
+    }
     if (route.forecast?.modelVersion !== 'pooled-recurrence-v2') {
       const forecast = predictPooledForecast(legacyModel,route);
       if (forecast) { route.forecast=forecast; route.wait=forecast.horizons.map(h=>h.probability); }
@@ -209,7 +267,7 @@ export async function runPipeline({
   // merge below, which would otherwise advance lastSeen on bonuses nobody
   // actually saw this run. Day-granular, so the file only changes ~once a day.
   const updatedLedger = ledgerPath && ledger.ok
-    ? updateLedger(ledger.windows, candidateRoutes.filter((r) => r.active), now.toISOString().slice(0, 10), previous)
+    ? updateLedger(ledger.windows, candidateRoutes.filter((r) => r.active), now.toISOString().slice(0, 10), previous, now)
     : null;
   // Save the actual sightings before the fallback merge adds older routes.
   const observedRoutes = [...candidateRoutes];
@@ -222,12 +280,20 @@ export async function runPipeline({
   // absence). Upgrade path: tag routes with their source id if per-source
   // fallback ever matters more precisely than this.
   let mergedFromPrevious = 0;
-  if (failedSources.length > 0 && previous) {
+  if ((failedSources.length > 0 || frozen) && previous) {
     const candidateIds = new Set(candidateRoutes.map((r) => r.id));
     for (const r of previous.routes ?? []) {
       if (!candidateIds.has(r.id)) {
+        if (excludedCampaign(r.id, r.active?.endDate, r.active?.pct)) continue;
         const carried = { ...r };
-        if (r.offerEvidence) carried.offerEvidence = { ...r.offerEvidence, status: 'carried' };
+        if (!failedSources.length) {
+          // Archive-only failure must not resurrect offers absent from a
+          // successful live collection. Carry the original prediction alone.
+          if (!r.forecast && !r.monthlyCampaignForecast && !r.nextCampaignForecast) continue;
+          delete carried.active;
+          delete carried.upcoming;
+          delete carried.offerEvidence;
+        } else if (r.offerEvidence) carried.offerEvidence = { ...r.offerEvidence, status: 'carried' };
         if (windowExpired(carried.active, now)) {
           if (!carried.ended || carried.active.endDate > carried.ended.endedAt) {
             carried.ended = { pct: carried.active.pct, endedAt: carried.active.endDate };
@@ -265,6 +331,7 @@ export async function runPipeline({
       carriedForwardRoutes: mergedFromPrevious,
     },
   };
+  candidate.routes = withCampaignProvenance(candidate, null).routes;
 
   const { valid, message } = validateCandidate(candidate, outDir);
   if (!valid) {
@@ -290,11 +357,11 @@ export async function runPipeline({
           headers: { 'User-Agent': src.id === 'livelo-directory' ? PUBLIC_CLIENT_USER_AGENT : 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36' },
           ok: body => {
             const parsed = src.parse(body);
-            return src.banks.every(bank => parsed?.[bank]?.air?.size || parsed?.[bank]?.hotel?.size);
+            return src.banks.every(bank => !directoryIncomplete(partnersDoc.directory[bank], parsed?.[bank]));
           },
         });
       const parsed = src.parse(html);
-      const missing = src.banks.filter(bank => !(parsed[bank]?.air?.size || parsed[bank]?.hotel?.size));
+      const missing = src.banks.filter(bank => directoryIncomplete(partnersDoc.directory[bank], parsed?.[bank]));
       if (missing.length === src.banks.length) throw new Error('Missing partner listing');
       Object.assign(scrapedDir, parsed);
       candidate.health.directories[src.id] = { status: missing.length ? 'degraded' : 'ok', checkedAt: now.toISOString(),
@@ -307,35 +374,46 @@ export async function runPipeline({
     }
   }
   partnersDoc.directory = mergeDirectory(partnersDoc.directory, scrapedDir, partnersDoc.ratioTiers);
+  partnersDoc.routeCodes = Object.fromEntries(Object.values(partnersDoc.directory)
+    .flatMap(d => [...d.air,...d.hotel]).map(([name]) => [name, resolvePartner(name)]).filter(([,code]) => code));
   try { validatePartners(partnersDoc); } catch (error) {
     return { ok: false, reason: `Invalid partner directory: ${error.message}` };
   }
-  writeFileSync(path.join(outDir, 'partners.json'), JSON.stringify(partnersDoc, null, 2));
-  writeFileSync(path.join(outDir, 'feed.json'), JSON.stringify(candidate, null, 2));
   if (forecastLedgerPath) {
-    const prospective = loadForecastRecords(forecastLedgerPath);
     if (prospective.ok) {
       let confirmed = prospective.state;
       if (publicationProof && Number.isFinite(Date.parse(publicationProof.observedAt)) && Date.parse(publicationProof.observedAt) <= now.getTime()) {
         try { confirmed = confirmForecastPublication(confirmed,publicationProof.feed,publicationProof.observedAt); }
         catch (error) { console.warn(`[forecast-records] ignored invalid publication proof: ${error.message}`); }
       }
-      const updated = updateForecastRecords(confirmed, candidate, observedRoutes);
-      const serialized = serializeForecastRecords(updated);
-      if (JSON.stringify(updated) !== JSON.stringify(prospective.state)) {
-        mkdirSync(path.dirname(forecastLedgerPath), { recursive: true });
-        writeFileSync(forecastLedgerPath + '.tmp', serialized);
-        renameSync(forecastLedgerPath + '.tmp', forecastLedgerPath);
+      const directRoutes = new Set();
+      for (const [bank, directory] of Object.entries(partnersDoc.directory)) {
+        for (const [name] of [...directory.air,...directory.hotel]) {
+          const code = partnersDoc.routeCodes[name];
+          if (code) directRoutes.add(`${bank}-${code}`.toLowerCase());
+        }
       }
-      writeFileSync(path.join(outDir, 'forecast-evaluation.json'), JSON.stringify(summarizeForecastRecords(updated), null, 2) + '\n');
-      writeFileSync(path.join(outDir, 'forecast-history.json'), JSON.stringify(forecastHistoryReport({...updated,records:updated.records.filter(r=>r.horizonMode!=='rolling_months')})) + '\n');
-      writeFileSync(path.join(outDir,'forecast-history-monthly.json'),JSON.stringify(forecastHistoryReport(updated))+'\n');
+      const updated = updateForecastRecords(confirmed, candidate, observedRoutes, directRoutes);
+      candidate.routes = withCampaignProvenance(candidate, updated).routes;
+      const provenanceValidation = validateCandidate(candidate, outDir);
+      if (!provenanceValidation.valid) return { ok: false, reason: `Invalid campaign provenance: ${provenanceValidation.message}` };
+      saveForecastStore(forecastLedgerPath, updated, {expected:prospective.expected});
+      const report = forecastHistoryReport(updated);
+      const legacyRecords = report.records.filter(r=>r.horizonMode!=='rolling_months');
+      const legacyReport = { ...report, records: legacyRecords,
+        startedAt: legacyRecords.reduce((first, r) => !first || Date.parse(r.recordedAt) < Date.parse(first) ? r.recordedAt : first, null),
+        metrics: report.metrics.filter(m=>m.horizonMode!=='rolling_months') };
+      writeFileSync(path.join(outDir, 'forecast-evaluation.json'), JSON.stringify({...summarizeForecastRecords(updated),training:archive}, null, 2) + '\n');
+      writeFileSync(path.join(outDir, 'forecast-history.json'), JSON.stringify(legacyReport) + '\n');
+      writeFileSync(path.join(outDir,'forecast-history-monthly.json'),JSON.stringify(report)+'\n');
     } else {
-      writeFileSync(path.join(outDir, 'forecast-evaluation.json'), JSON.stringify({version:1,status:'unavailable',asOf:candidate.generatedAt,reason:'Forecast ledger is unreadable; existing records preserved.'},null,2)+'\n');
+      writeFileSync(path.join(outDir, 'forecast-evaluation.json'), JSON.stringify({version:1,status:'unavailable',asOf:candidate.generatedAt,reason:'Forecast ledger missing or unreadable; existing records preserved.'},null,2)+'\n');
       writeFileSync(path.join(outDir, 'forecast-history.json'), JSON.stringify({version:1,status:'unavailable',asOf:candidate.generatedAt,records:[],metrics:[]},null,2)+'\n');
       writeFileSync(path.join(outDir,'forecast-history-monthly.json'),JSON.stringify({version:1,status:'unavailable',asOf:candidate.generatedAt,records:[],metrics:[]})+'\n');
     }
   }
+  writeFileSync(path.join(outDir, 'partners.json'), JSON.stringify(partnersDoc, null, 2));
+  writeFileSync(path.join(outDir, 'feed.json'), JSON.stringify(candidate, null, 2));
   if (updatedLedger && JSON.stringify(updatedLedger) !== JSON.stringify(ledger.windows)) {
     mkdirSync(path.dirname(ledgerPath), { recursive: true });
     writeFileSync(ledgerPath, JSON.stringify({ version: 1, windows: updatedLedger }, null, 2) + '\n');
@@ -343,18 +421,20 @@ export async function runPipeline({
   }
 
   const activeCount = candidateRoutes.filter((r) => r.active).length;
-  const unmappedNames = unmapped.map((u) => u.partnerName || u.bankName);
+  const unmappedNames = unmapped.map(u => u.originRegion
+    ? `${u.bankName} (${u.originRegion}) → ${u.partnerName}` : u.partnerName || u.bankName);
   // per-source counts so a source quietly sliding toward zero is visible in the
   // Actions log before it hits zero and trips the guard above
   const perSource = SOURCES.map((s) => `${s.id}:${entryCounts[s.id]}`).join(' ');
   console.log(
-    `PUBLISH OK: ${candidateRoutes.length} routes (${activeCount} active), sources ok ${sourcesOk}/${SOURCES.length} (${perSource}), unmapped: [${unmappedNames.join(', ')}]`,
+    `PUBLISH OK: ${candidateRoutes.length} routes (${activeCount} active), sources healthy ${sourcesHealthy}/${SOURCES.length}, partial ${sourcesOk - sourcesHealthy}, failed ${failedSources.length} (${perSource}), unmapped: [${unmappedNames.join(', ')}]`,
   );
   if (mergedFromPrevious > 0) {
-    console.log(`[publish] merged ${mergedFromPrevious} stale route(s) from previous feed for failed source(s): ${failedSources.join(', ')}`);
+    const causes = frozen ? [...failedSources, 'forecast-archive'] : failedSources;
+    console.log(`[publish] merged ${mergedFromPrevious} stale route(s) from previous feed for failed source(s): ${causes.join(', ')}`);
   }
 
-  return { ok: true, routes: candidateRoutes, unmapped, sourcesOk, sourcesTotal: SOURCES.length, failedSources, entryCounts, health: candidate.health };
+  return { ok: true, routes: candidate.routes, unmapped, sourcesOk, sourcesHealthy, sourcesTotal: SOURCES.length, failedSources, entryCounts, health: candidate.health };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

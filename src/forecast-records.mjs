@@ -1,4 +1,5 @@
 import {monthlyWindows} from './forecast-windows.mjs';
+import {windowExpired, windowUpcoming} from './campaign-terms.mjs';
 // Prospective predictions and their observation coverage. Never train on this
 // ledger here, never turn a failed/missing collection into a negative result.
 import { readFileSync } from 'node:fs';
@@ -43,17 +44,53 @@ const confirmedBeforeWindow = record => record.publicationStatus === 'confirmed'
   && Date.parse(record.issuedAt) <= Date.parse(record.publishedAt)
   && Date.parse(record.publishedAt) < Date.parse(record.startDate);
 
-function validLedger(state) {
-  return state?.version === 1 && Array.isArray(state.records) && Array.isArray(state.samples)
-    && state.records.every(r => typeof r.key === 'string' && typeof r.routeId === 'string'
-      && states.includes(r.status) && isoDate(r.startDate) && isoDate(r.endDate) && r.startDate <= r.endDate
-      && Number.isFinite(Date.parse(r.issuedAt)) && Number.isFinite(Date.parse(r.recordedAt))
-      && (r.horizonMode==='rolling_months'?[1,2,3]:[1,3,6]).includes(r.months) && Array.isArray(r.requiredSources) && r.requiredSources.length
-      && (r.target === undefined || (r.target === 'campaign_start' && ((r.horizonMode === 'rolling_days' && r.days === ({1:30,3:90,6:180})[r.months]) || (r.horizonMode==='rolling_months' && monthlyWindows(r.issuedAt).some(w=>w.months===r.months&&w.days===r.days&&w.startDate===r.startDate&&w.endDate===r.endDate)))))
-      && r.requiredSources.every(s => typeof s === 'string')
-      && (r.probability === null || (Number.isFinite(r.probability) && r.probability >= 0 && r.probability <= 1)))
-    && state.samples.every(s => Number.isFinite(Date.parse(s.at)) && s.sources && typeof s.sources === 'object'
-      && Array.isArray(s.offers) && Array.isArray(s.uncertainRoutes));
+// Legacy observations omitted dates and campaign identities. Their route and
+// percentage are still required before using the sample for coverage.
+const validSightings = rows => Array.isArray(rows) && rows.every(o => typeof o?.id === 'string' && Number.isFinite(o.pct));
+const validRouteList = ids => Array.isArray(ids) && ids.every(id => typeof id === 'string');
+const nonempty = value => typeof value === 'string' && value.trim().length > 0;
+const timestamp = value => nonempty(value) && Number.isFinite(Date.parse(value));
+
+function validHorizon(r) {
+  if (r.modelVersion === 'recurrence-hazard-v4' || r.horizonMode === 'rolling_months') {
+    return r.modelVersion === 'recurrence-hazard-v4' && r.target === 'campaign_start' && r.horizonMode === 'rolling_months'
+      && monthlyWindows(r.issuedAt).some(w => w.months === r.months && w.days === r.days
+        && w.startDate === r.startDate && w.endDate === r.endDate);
+  }
+  if (![1,3,6].includes(r.months)) return false;
+  // Old ledger rows without a target or mode retain their calendar semantics.
+  if (r.target == null && r.horizonMode == null) return r.days == null && r.modelVersion !== 'recurrence-hazard-v3';
+  if (r.target !== 'campaign_start') return r.modelVersion !== 'recurrence-hazard-v3'
+    && targetOf(r) === 'bonus_available' && modeOf(r) === 'calendar_months' && r.days == null;
+  if (r.horizonMode !== 'rolling_days' || r.days !== ({1:30,3:90,6:180})[r.months]) return false;
+  const start = Date.parse(r.issuedAt.slice(0,10));
+  return Date.parse(r.startDate) === start + 86400000 && Date.parse(r.endDate) === start + r.days * 86400000;
+}
+
+function validPublication(r) {
+  // Pre-confirmation ledgers omitted both fields. Temporal eligibility is
+  // checked independently by confirmedBeforeWindow when reporting results.
+  if (r.publicationStatus == null) return true;
+  if (r.publicationStatus === 'confirmed') return timestamp(r.publishedAt);
+  return r.publicationStatus === 'unconfirmed' && (r.publishedAt === null || timestamp(r.publishedAt));
+}
+
+export function validLedger(state) {
+  if (state?.version !== 1 || !Array.isArray(state.records) || !Array.isArray(state.samples)) return false;
+  const keys = new Set();
+  for (const r of state.records) {
+    if (!nonempty(r?.key) || keys.has(r.key) || !nonempty(r.routeId) || !nonempty(r.bank) || !nonempty(r.modelVersion)
+      || !['displayed','unavailable','limited','late_record','offer_present'].includes(r.availability)
+      || (r.observation != null && (!timestamp(r.observation.observedAt) || !Number.isFinite(r.observation.pct) || r.observation.pct < 0))
+      || !states.includes(r.status) || !isoDate(r.startDate) || !isoDate(r.endDate) || r.startDate > r.endDate
+      || !timestamp(r.issuedAt) || !timestamp(r.recordedAt) || !validPublication(r) || !validHorizon(r)
+      || !Array.isArray(r.requiredSources) || !r.requiredSources.length || !r.requiredSources.every(nonempty)
+      || (r.probability !== null && (!Number.isFinite(r.probability) || r.probability < 0 || r.probability > 1))) return false;
+    keys.add(r.key);
+  }
+  return state.samples.every(s => timestamp(s?.at) && s.sources && typeof s.sources === 'object' && !Array.isArray(s.sources)
+    && validSightings(s.offers) && (s.announcements === undefined || validSightings(s.announcements))
+    && validRouteList(s.uncertainRoutes) && (s.uncertainStartRoutes === undefined || validRouteList(s.uncertainStartRoutes)));
 }
 
 export function loadForecastRecords(path) {
@@ -76,26 +113,43 @@ export function serializeForecastRecords(state) {
   return `${JSON.stringify(metadata).slice(0, -1)},\n"records":[\n${records.map(record => JSON.stringify(record)).join(',\n')}\n],\n"samples":[\n${samples.map(sample => JSON.stringify(sample)).join(',\n')}\n]\n}\n`;
 }
 
-function fullyCovered(record, samples) {
-  const start = Date.parse(record.startDate), end = Date.parse(record.endDate) + 86400000;
-  let first = -1, last = -1;
-  for (let i = 0; i < samples.length; i++) {
-    const t = Date.parse(samples[i].at);
-    if (t <= start) first = i;
-    if (t >= end) { last = i; break; }
+// Samples are sorted. Find the bracketing observations once per date instead
+// of scanning the entire ledger from its first day for every forecast.
+function coverageCheck(samples) {
+  const times = samples.map(s => Date.parse(s.at));
+  const boundaries = new Map();
+  function lowerBound(time) {
+    if (boundaries.has(time)) return boundaries.get(time);
+    let lo = 0, hi = times.length;
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      if (times[mid] < time) lo = mid + 1;
+      else hi = mid;
+    }
+    boundaries.set(time, lo);
+    return lo;
   }
-  if (first < 0 || last < 0 || start - Date.parse(samples[first].at) > SIX_HOURS
-    || Date.parse(samples[last].at) - end > SIX_HOURS) return false;
-  for (let i = first; i <= last; i++) {
-    const sample = samples[i];
-    if (record.requiredSources.some(id => sample.sources[id] !== 'ok') || sample.uncertainRoutes.includes(record.routeId)) return false;
-    // An offer with an unknown start can resolve an overlap target, but cannot
-    // establish whether a new campaign did or did not start in this window.
-    if (targetOf(record) === 'campaign_start' && ((sample.uncertainStartRoutes ?? []).includes(record.routeId)
-      || sample.offers.some(o => o.id === record.routeId && !isoDate(campaignStartOf(o))))) return false;
-    if (i > first && Date.parse(sample.at) - Date.parse(samples[i - 1].at) > SIX_HOURS) return false;
-  }
-  return true;
+  return record => {
+    const start = Date.parse(record.startDate), end = Date.parse(record.endDate) + 86400000;
+    const first = lowerBound(start + 1) - 1, last = lowerBound(end);
+    if (first < 0 || start - times[first] > SIX_HOURS)
+      return { reason: 'missing_start', at: new Date(start).toISOString() };
+    if (last === times.length || times[last] - end > SIX_HOURS)
+      return { reason: 'missing_end', at: new Date(end).toISOString() };
+    for (let i = first; i <= last; i++) {
+      const sample = samples[i], at = sample.at;
+      if (i > first && times[i] - times[i - 1] > SIX_HOURS)
+        return { reason: 'collection_gap', at, previousAt: samples[i - 1].at };
+      const source = record.requiredSources.find(id => sample.sources[id] !== 'ok');
+      if (source) return { reason: 'source_unavailable', at, source, status: sample.sources[source] ?? 'missing' };
+      if (sample.uncertainRoutes.includes(record.routeId)) return { reason: 'conflicting_offer', at };
+      // An unknown start can still establish an overlap for a legacy forecast.
+      if (targetOf(record) === 'campaign_start' && (sample.uncertainStartRoutes?.includes(record.routeId)
+        || sample.offers.some(o => o.id === record.routeId && !isoDate(campaignStartOf(o)))))
+        return { reason: 'unknown_campaign_start', at };
+    }
+    return null;
+  };
 }
 
 function campaignObservation(route, window, at, previousSamples) {
@@ -119,23 +173,50 @@ function campaignObservation(route, window, at, previousSamples) {
     knownAt: first?.knownAt ?? at };
 }
 
-export function updateForecastRecords(previous, feed, observedRoutes = []) {
+// Export only the campaign actually observed in this generation. Fields copied
+// from yesterday's feed are stripped first: carried/ambiguous offers must not
+// inherit proof of an event from another listing or from an unreadable ledger.
+export function withCampaignProvenance(feed, state) {
+  if (state !== null && !validLedger(state)) throw new Error('invalid forecast ledger; refusing campaign provenance');
+  const sample = state?.samples.find(s => s.at === feed.generatedAt);
+  const rows = { active: sample?.offers ?? [], upcoming: sample?.announcements ?? [] };
+  return { ...feed, routes: feed.routes.map(route => {
+    const result = { ...route };
+    for (const key of ['active', 'upcoming']) {
+      if (!route[key]) continue;
+      const { campaignId, campaignStartDate, firstKnownAt, ...window } = route[key];
+      result[key] = window;
+      if (route.offerEvidence?.status !== 'observed' || !isoDate(window.startDate)
+        || sample?.uncertainRoutes.includes(route.id)) continue;
+      const observed = rows[key].find(o => o.id === route.id && o.startDate === window.startDate
+        && o.endDate === window.endDate && o.pct === window.pct);
+      if (!observed || typeof observed.campaignId !== 'string' || !observed.campaignId.trim()
+        || !isoDate(observed.campaignStartDate) || observed.campaignStartDate > window.startDate
+        || typeof observed.knownAt !== 'string' || !Number.isFinite(Date.parse(observed.knownAt))
+        || Date.parse(observed.knownAt) > Date.parse(feed.generatedAt)) continue;
+      Object.assign(window, { campaignId: observed.campaignId, campaignStartDate: observed.campaignStartDate,
+        firstKnownAt: observed.knownAt });
+    }
+    return result;
+  }) };
+}
+
+export function updateForecastRecords(previous, feed, observedRoutes = [], directRoutes = null) {
   const state = previous ? structuredClone(previous) : empty();
   if (!validLedger(state)) throw new Error('invalid forecast ledger; refusing to replace it');
   const at = feed.generatedAt, now = new Date(at);
   if (!Number.isFinite(now.getTime())) throw new Error('invalid feed date');
-  const today = isoDay(now);
+  const active = observedRoutes.filter(r => isoDate(r.active?.endDate) && r.offerEvidence?.status === 'observed'
+    && !windowExpired(r.active, now) && !windowUpcoming(r.active, now));
   const sample = {
     at,
     sources: Object.fromEntries(Object.entries(feed.health?.sources ?? {}).map(([id, value]) => [id, value.status])),
-    offers: observedRoutes.filter(r => r.active && r.offerEvidence?.status === 'observed'
-      && r.active.endDate >= today && (!r.active.startDate || r.active.startDate <= today))
-      .map(r => campaignObservation(r, r.active, at, state.samples)),
-    announcements: observedRoutes.filter(r => r.upcoming && r.offerEvidence?.status === 'observed'
-      && r.upcoming.startDate > today).map(r => campaignObservation(r, r.upcoming, at, state.samples)),
+    offers: active.map(r => campaignObservation(r, r.active, at, state.samples)),
+    announcements: observedRoutes.filter(r => isoDate(r.upcoming?.startDate) && isoDate(r.upcoming?.endDate) && r.offerEvidence?.status === 'observed'
+      && windowUpcoming(r.upcoming, now) && !windowExpired(r.upcoming, now))
+      .map(r => campaignObservation(r, r.upcoming, at, state.samples)),
     uncertainRoutes: observedRoutes.filter(r => r.offerEvidence?.status === 'conflict').map(r => r.id),
-    uncertainStartRoutes: observedRoutes.filter(r => r.active && r.offerEvidence?.status === 'observed'
-      && r.active.endDate >= today && !isoDate(r.active.startDate)).map(r => r.id),
+    uncertainStartRoutes: active.filter(r => !isoDate(r.active.startDate)).map(r => r.id),
   };
   // Retrying a timestamp does not rewrite the observation, either.
   if (!state.samples.some(s => s.at === at)) state.samples.push(sample);
@@ -151,7 +232,11 @@ export function updateForecastRecords(previous, feed, observedRoutes = []) {
     if (!confirmedDailyForecasts.has(identity)) confirmedDailyForecasts.set(identity, []);
     confirmedDailyForecasts.get(identity).push(evidenceSnapshot(record));
   }
-  for (const { route, forecastField, forecast } of forecastEntries(feed.routes)) {
+  // A frozen forecast remains attributable to its original publication. Even
+  // when that local ledger is absent, never backfill it as a new issuance.
+  const archive = feed.health?.sources?.['forecast-archive'];
+  const issuances = archive && archive.status !== 'ok' ? [] : forecastEntries(feed.routes);
+  for (const { route, forecastField, forecast } of issuances) {
     const issuedAt = forecast?.issuedAt ?? at;
     const issueDate = new Date(issuedAt);
     if (!Number.isFinite(issueDate.getTime()) || issueDate > now) continue;
@@ -169,7 +254,9 @@ export function updateForecastRecords(previous, feed, observedRoutes = []) {
       const probability = Number.isFinite(h.probability) ? h.probability : null;
       const alreadyAnnounced = definition.target === 'campaign_start' && state.samples.some(s => Date.parse(s.at) <= issueDate.getTime()
         && (s.announcements ?? []).some(o => o.id === route.id && o.campaignStartDate >= h.startDate && o.campaignStartDate <= h.endDate));
-      const availability = !forecast || probability === null ? 'unavailable'
+      // Historical campaigns can outlive the partnership. Preserve the raw
+      // issuance but never count a route the current client cannot present.
+      const availability = !forecast || probability === null || (directRoutes && !directRoutes.has(route.id)) ? 'unavailable'
         : now >= new Date(h.startDate) ? 'late_record'
           : route.active || route.upcoming || alreadyAnnounced ? 'offer_present'
             : 'displayed';
@@ -195,6 +282,7 @@ export function updateForecastRecords(previous, feed, observedRoutes = []) {
     }
   }
   const positive = new Map(currentSample.offers.map(o => [o.id, o]));
+  const coverageIssue = coverageCheck(state.samples);
   for (const record of state.records) {
     if (record.status !== 'pending') continue;
     const start = Date.parse(record.startDate), end = Date.parse(record.endDate) + 86400000;
@@ -207,7 +295,7 @@ export function updateForecastRecords(previous, feed, observedRoutes = []) {
       record.observation = { observedAt: at, pct: offer.pct,
         ...(targetOf(record) === 'campaign_start' ? { startDate: offer.campaignStartDate, campaignId: offer.campaignId } : {}) };
     } else if (now.getTime() >= end) {
-      record.status = fullyCovered(record, state.samples) ? 'not_observed' : 'unknown';
+      record.status = coverageIssue(record) ? 'unknown' : 'not_observed';
       record.resolvedAt = at;
     }
   }
@@ -247,14 +335,26 @@ export function confirmForecastPublication(previous, feed, publishedAt) {
 }
 
 export function summarizeForecastRecords(state) {
+  const counts = () => Object.fromEntries(states.map(status => [status, 0]));
+  const total = counts(), horizons = new Map(), bySeries = new Map();
+  for (const r of state.records) {
+    total[r.status]++;
+    const key = JSON.stringify([r.months, r.modelVersion, ...targetKey(r)]);
+    if (!horizons.has(r.months)) horizons.set(r.months, {months:r.months, ...counts(), displayed:0});
+    if (!bySeries.has(key)) bySeries.set(key, {months:r.months, modelVersion:r.modelVersion,
+      target:targetOf(r), horizonMode:modeOf(r), ...targetMetadata(r, r), ...counts(), displayed:0});
+    for (const group of [horizons.get(r.months), bySeries.get(key)]) {
+      group[r.status]++;
+      if (r.availability === 'displayed') group.displayed++;
+    }
+  }
   return {
     version: 1, status: 'ok', asOf: state.samples.at(-1)?.at ?? null,
     startedAt: state.records.reduce((first, r) => !first || r.recordedAt < first ? r.recordedAt : first, null),
-    counts: Object.fromEntries(states.map(status => [status, state.records.filter(r => r.status === status).length])),
-    horizons: [1, 3, 6].map(months => ({
-      months, ...Object.fromEntries(states.map(status => [status, state.records.filter(r => r.months === months && r.status === status).length])),
-      displayed: state.records.filter(r => r.months === months && r.availability === 'displayed').length,
-    })),
+    counts: total,
+    horizons: [...horizons.values()].sort((a,b) => a.months-b.months),
+    bySeries: [...bySeries.values()].sort((a,b) => a.modelVersion.localeCompare(b.modelVersion)
+      || a.months-b.months || (a.days ?? 0)-(b.days ?? 0)),
     note: 'Daily cohorts are correlated. Counts describe observations, not accuracy or calibration. Missing coverage is unknown.',
   };
 }
@@ -262,6 +362,7 @@ export function summarizeForecastRecords(state) {
 export function forecastHistoryReport(state) {
   if (!validLedger(state)) throw new Error('invalid forecast ledger; refusing to report it');
   const samples = [...state.samples].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  const checkCoverage = coverageCheck(samples);
   const asOf = samples.at(-1)?.at ?? null;
   const asOfDay = asOf ? isoDay(new Date(asOf)) : null;
   const startedAt = state.records.reduce((first, r) => !first || Date.parse(r.recordedAt) < Date.parse(first)
@@ -283,7 +384,8 @@ export function forecastHistoryReport(state) {
 
   const records = state.records.map((record, index) => {
     const mature = asOfDay !== null && record.endDate < asOfDay;
-    const coverageComplete = mature ? fullyCovered(record, samples) : null;
+    const coverageIssue = mature ? checkCoverage(record) : null;
+    const coverageComplete = mature ? !coverageIssue : null;
     let evaluationExclusion = null;
     if (!confirmedBeforeWindow(record)) evaluationExclusion = 'unpublished';
     else if (firstByWindow.get(windowKey(record)) !== index) evaluationExclusion = 'duplicate_window';
@@ -301,7 +403,8 @@ export function forecastHistoryReport(state) {
     // confirmed positive stays observed, but sparse collection cannot select
     // positive outcomes into a sample whose negatives would be unknown.
     else if (!coverageComplete) evaluationExclusion = 'incomplete_coverage';
-    return { ...structuredClone(record), coverageComplete, evaluationEligible: evaluationExclusion === null, evaluationExclusion };
+    return { ...structuredClone(record), coverageComplete, ...(coverageIssue ? { coverageIssue } : {}),
+      evaluationEligible: evaluationExclusion === null, evaluationExclusion };
   });
 
   const groups = new Map();
