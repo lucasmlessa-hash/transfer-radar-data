@@ -5,7 +5,7 @@
   },
   "counts": {
     "records": 38397,
-    "samples": 287
+    "samples": 288
   },
   "parts": [
     {
@@ -13,8 +13,8 @@
       "sha256": "f950107009e0360159bc5ae5ee858a6ca117b31ed3217cb8e21f0cf9e97581c6"
     },
     {
-      "file": "2026-12-b.json",
-      "sha256": "be9c4130c6fb5017dc748b2bd0af3b85779254d7bb9fee46f16e8a6ec76784b9"
+      "file": "2026-12-a.json",
+      "sha256": "9f5180e1ff73f02cf09d484966bc9054967389ecaabf406b3d728353f86e706a"
     }
   ]
 }
