@@ -1,10 +1,12 @@
 # Coletas em nuvem
 
-## Preparação local de 11/12/2026 — emissão na virada UTC
+## Emissão na virada UTC desde 11/12/2026
 
-A nova frequência está preparada no código e na configuração, **sem publicação
-ou ativação externa nesta alteração**. O ambiente padrão continua sem crons.
-O ambiente `production` está preparado com `0 0,5,9,10,11,13,17,21 * * *` UTC:
+O Worker foi publicado em 11/12 às 22h22 de Brasília. A configuração remota
+confirmou o cron `0 0,5,9,10,11,13,17,21 * * *` UTC no ambiente `production`.
+O ambiente padrão continua sem crons. A [coleta manual de verificação](https://github.com/lucasmlessa-hash/transfer-radar-data/actions/runs/48912798053)
+publicou as quatro fontes e os dois diretórios com sucesso. O primeiro
+disparo automático após a mudança ficou previsto para 12/12 às 02h de Brasília.
 
 - **00, 05, 13, 17 e 21 UTC:** solicita somente `build-feed.yml`, para coletar
   promoções e registrar observações do histórico. Não repete o workflow de
@@ -16,11 +18,10 @@ O ambiente `production` está preparado com `0 0,5,9,10,11,13,17,21 * * *` UTC:
 As seis coletas diárias ficam separadas por três a cinco horas. O ciclo das
 00 UTC começa na virada da janela de previsão, às 21h de Brasília. A previsão
 anterior expira enquanto a nova emissão ainda está em processamento. O histórico só pode resolver uma janela como “não observada”
-quando há amostras saudáveis com lacunas de no máximo seis horas. A frequência
-preparada permite formar essa evidência; não comprova que a coleta ocorreu.
+quando há amostras saudáveis com lacunas de no máximo seis horas. Cada
+execução precisa registrar as observações para comprovar a cobertura.
 Falhas, atrasos e lacunas maiores continuam como coleta incompleta, fora das
-métricas de resultado. O acompanhamento prospectivo depende da ativação e da
-persistência das observações em cada execução do feed.
+métricas de resultado.
 
 Nos horários extras, uma execução do feed em andamento recente ou já iniciada
 no mesmo ciclo impede outro disparo sequencial. Uma tentativa concluída com
@@ -71,7 +72,7 @@ completa passou e disparou o build automático com sucesso. O primeiro disparo
 do relógio é em 14/10/2026 às 06h e ainda não foi observado nesta ativação.
 Versão inicial ativa: `0e595b3b-8527-449d-8009-8a7d167811f7`.
 
-## Funcionamento preparado para a próxima ativação
+## Horários em produção
 
 - **06h de Brasília:** Cloudflare solicita `Refresh BR ratios`. O job confere
   parceiros, taxas, estimativas de valor e prazos com fonte, testa e salva as mudanças verificadas.
@@ -80,8 +81,8 @@ Versão inicial ativa: `0e595b3b-8527-449d-8009-8a7d167811f7`.
   e suas fontes precisam ter sido verificados depois da conclusão do job de
   taxas. Se a verificação falhar e não houver uma execução em andamento, solicita uma recuperação limitada.
 - **08h:** verifica a publicação final e registra falha se a cobertura continuar incompleta, sem nova coleta.
-- **02h, 10h, 14h, 18h e 22h de Brasília:** solicita somente `Build feed`,
-  complementando a coleta das 06h para manter o intervalo de quatro horas.
+- **02h, 10h, 14h, 18h e 21h de Brasília:** solicita somente `Build feed`,
+  complementando a coleta das 06h.
 - O Worker centraliza o agendamento; não é necessário acrescentar outro cron
   no GitHub. Os dois workflows continuam disponíveis para execução manual.
 - A extensão avisa quando o feed passa de **36 horas**. A checagem das 07h
@@ -97,7 +98,7 @@ no GitHub.
 
 ## Custo previsto: zero, dentro das franquias
 
-Na configuração preparada, são um cron e oito invocações por dia: seis coletas
+Na configuração ativa, há um cron e oito invocações por dia. São seis coletas
 programadas e duas verificações, com uma recuperação diária possível. Não há
 KV, banco ou endpoint público.
 O Workers Free inclui 100 mil invocações/dia, 10 ms de CPU/invocação e até cinco
@@ -172,7 +173,7 @@ npx wrangler@4.92.0 deploy --dry-run --config cloud-scheduler/wrangler.jsonc --e
 Os testes simulam apenas o transporte HTTP: token ausente/negado, aceite 200/204,
 duplicatas por ciclo, falha nas taxas, feed antigo ou anterior às taxas, fonte
 ausente, cobertura parcial, datas futuras e isolamento da credencial. Também
-conferem a cadência de quatro horas, o dispatch exclusivo do feed nos novos
+conferem os intervalos de três a cinco horas, o dispatch exclusivo do feed nos novos
 horários, a preservação do fluxo diário e a rejeição dos demais horários.
 Não disparam workflows reais nem usam tokens reais.
 
