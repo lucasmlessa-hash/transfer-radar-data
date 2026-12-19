@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-19T09:01:52.394Z",
-  "verified": 38,
-  "changed": true,
-  "written": true,
+  "checkedAt": "2026-12-19T10:02:15.098Z",
+  "verified": 35,
+  "changed": false,
+  "written": false,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -85,7 +85,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -178,7 +178,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -271,7 +271,7 @@
     },
     "omaat": {
       "status": "degraded",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -361,7 +361,7 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
@@ -374,7 +374,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 241544,
+            "bytes": 241587,
             "truncated": false
           }
         },
@@ -413,106 +413,100 @@
       ]
     },
     "milhasbot-smiles": {
-      "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "status": "failed",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
-      "selectedAttempt": 1,
+      "selectedAttempt": 3,
       "attempts": [
         {
           "attempt": 1,
-          "status": "ok",
-          "extractedCodes": [
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
             "G3"
           ],
-          "missingCodes": []
-        }
-      ],
-      "extractedCodes": [
-        "G3"
-      ],
-      "verifiedCodes": [
-        "G3"
-      ],
-      "rejectedCodes": [],
-      "missingCodes": [],
-      "evidence": {
-        "checkedAt": "2026-12-19T09:01:52.394Z",
-        "editorial": {
-          "url": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
-          "month": "2026-12",
-          "rangeBrlPer1000": [
-            21,
-            27
-          ]
+          "error": "MilhasBot: HTTP 403"
         },
-        "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-14-2026%27&%40dataFinalCotacao=%2712-19-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-18",
-          "timestampBrasilia": "2026-12-18 13:04:25.465995",
-          "brlPerUsd": 5.6807
+        {
+          "attempt": 2,
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
+            "G3"
+          ],
+          "error": "MilhasBot: HTTP 403"
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
+            "G3"
+          ],
+          "error": "MilhasBot: HTTP 403"
         }
-      }
+      ],
+      "extractedCodes": [],
+      "verifiedCodes": [],
+      "rejectedCodes": [],
+      "missingCodes": [
+        "G3"
+      ],
+      "error": "MilhasBot: HTTP 403"
     },
     "milhasbot-br": {
-      "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "status": "failed",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
-      "selectedAttempt": 1,
+      "selectedAttempt": 3,
       "attempts": [
         {
           "attempt": 1,
-          "status": "ok",
-          "extractedCodes": [
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
             "LA",
-            "TP",
-            "AD"
+            "AD",
+            "TP"
           ],
-          "missingCodes": []
-        }
-      ],
-      "extractedCodes": [
-        "LA",
-        "TP",
-        "AD"
-      ],
-      "verifiedCodes": [
-        "LA",
-        "TP",
-        "AD"
-      ],
-      "rejectedCodes": [],
-      "missingCodes": [],
-      "evidence": {
-        "checkedAt": "2026-12-19T09:01:52.394Z",
-        "editorial": {
-          "url": "https://www.milhasbot.com.br/valores-do-milheiro/",
-          "month": "2026-12",
-          "rangesBrlPer1000": {
-            "LA": [
-              27,
-              33
-            ],
-            "TP": [
-              20,
-              26
-            ],
-            "AD": [
-              17,
-              21
-            ]
-          }
+          "error": "MilhasBot: HTTP 403"
         },
-        "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-14-2026%27&%40dataFinalCotacao=%2712-19-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-18",
-          "timestampBrasilia": "2026-12-18 13:04:25.465995",
-          "brlPerUsd": 5.6807
+        {
+          "attempt": 2,
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
+            "LA",
+            "AD",
+            "TP"
+          ],
+          "error": "MilhasBot: HTTP 403"
+        },
+        {
+          "attempt": 3,
+          "status": "failed",
+          "extractedCodes": [],
+          "missingCodes": [
+            "LA",
+            "AD",
+            "TP"
+          ],
+          "error": "MilhasBot: HTTP 403"
         }
-      }
+      ],
+      "extractedCodes": [],
+      "verifiedCodes": [],
+      "rejectedCodes": [],
+      "missingCodes": [
+        "LA",
+        "AD",
+        "TP"
+      ],
+      "error": "MilhasBot: HTTP 403"
     },
     "accor-ecb": {
       "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 1,
       "attempts": [
@@ -534,7 +528,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-19T09:01:52.394Z",
+        "checkedAt": "2026-12-19T10:02:15.098Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -549,7 +543,7 @@
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-19T09:01:52.394Z",
+      "checkedAt": "2026-12-19T10:02:15.098Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
@@ -659,28 +653,7 @@
       "missingCodes": []
     }
   },
-  "changes": [
-    {
-      "code": "LA",
-      "before": 0.471566,
-      "after": 0.475294
-    },
-    {
-      "code": "AD",
-      "before": 0.296912,
-      "after": 0.299259
-    },
-    {
-      "code": "TP",
-      "before": 0.574654,
-      "after": 0.576035
-    },
-    {
-      "code": "ACCOR",
-      "before": 2.1422,
-      "after": 2.1408
-    }
-  ],
+  "changes": [],
   "failures": [
     {
       "source": "omaat",
@@ -717,6 +690,24 @@
       "error": "Missing or unreadable valuation cells",
       "missingCodes": [
         "CM"
+      ],
+      "rejectedCodes": []
+    },
+    {
+      "source": "milhasbot-smiles",
+      "error": "MilhasBot: HTTP 403",
+      "missingCodes": [
+        "G3"
+      ],
+      "rejectedCodes": []
+    },
+    {
+      "source": "milhasbot-br",
+      "error": "MilhasBot: HTTP 403",
+      "missingCodes": [
+        "LA",
+        "AD",
+        "TP"
       ],
       "rejectedCodes": []
     }
