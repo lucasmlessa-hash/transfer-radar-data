@@ -4,17 +4,17 @@
     "version": 1
   },
   "counts": {
-    "records": 44679,
-    "samples": 339
+    "records": 45570,
+    "samples": 340
   },
   "parts": [
     {
-      "file": "2026-11-a.json",
-      "sha256": "a3a054ea8915e9d67d447b9e0d7160ec03d64bf27db4b6cebfde8f82a988e23a"
+      "file": "2026-11-b.json",
+      "sha256": "f9e82b9bf8689d25f25d4c14a3f513556c85e9f9b59f378d361104cc4aa4d840"
     },
     {
-      "file": "2026-12-a.json",
-      "sha256": "4dfc663532a97f20fd76355baf77a65ad1a8a52cd8aca23507859ad5f72ccf27"
+      "file": "2026-12-b.json",
+      "sha256": "9f4c1f51156eed45cb1912ce45f12cccfa7f6573fdaa7f14d42630c022da5239"
     }
   ]
 }
