@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-19T10:02:15.098Z",
+  "checkedAt": "2026-12-20T09:01:52.756Z",
   "verified": 35,
-  "changed": false,
-  "written": false,
+  "changed": true,
+  "written": true,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -85,7 +85,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -178,7 +178,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -271,7 +271,7 @@
     },
     "omaat": {
       "status": "degraded",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -361,7 +361,7 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
@@ -374,7 +374,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 241587,
+            "bytes": 241544,
             "truncated": false
           }
         },
@@ -414,7 +414,7 @@
     },
     "milhasbot-smiles": {
       "status": "failed",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "selectedAttempt": 3,
       "attempts": [
@@ -425,7 +425,7 @@
           "missingCodes": [
             "G3"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         },
         {
           "attempt": 2,
@@ -434,7 +434,7 @@
           "missingCodes": [
             "G3"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         },
         {
           "attempt": 3,
@@ -443,7 +443,7 @@
           "missingCodes": [
             "G3"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         }
       ],
       "extractedCodes": [],
@@ -452,11 +452,11 @@
       "missingCodes": [
         "G3"
       ],
-      "error": "MilhasBot: HTTP 403"
+      "error": "MilhasBot: fetch failed"
     },
     "milhasbot-br": {
       "status": "failed",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "selectedAttempt": 3,
       "attempts": [
@@ -469,7 +469,7 @@
             "AD",
             "TP"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         },
         {
           "attempt": 2,
@@ -480,7 +480,7 @@
             "AD",
             "TP"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         },
         {
           "attempt": 3,
@@ -491,7 +491,7 @@
             "AD",
             "TP"
           ],
-          "error": "MilhasBot: HTTP 403"
+          "error": "MilhasBot: fetch failed"
         }
       ],
       "extractedCodes": [],
@@ -502,11 +502,11 @@
         "AD",
         "TP"
       ],
-      "error": "MilhasBot: HTTP 403"
+      "error": "MilhasBot: fetch failed"
     },
     "accor-ecb": {
       "status": "ok",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 1,
       "attempts": [
@@ -528,7 +528,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-19T10:02:15.098Z",
+        "checkedAt": "2026-12-20T09:01:52.756Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -543,7 +543,7 @@
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-19T10:02:15.098Z",
+      "checkedAt": "2026-12-20T09:01:52.756Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
@@ -695,7 +695,7 @@
     },
     {
       "source": "milhasbot-smiles",
-      "error": "MilhasBot: HTTP 403",
+      "error": "MilhasBot: fetch failed",
       "missingCodes": [
         "G3"
       ],
@@ -703,7 +703,7 @@
     },
     {
       "source": "milhasbot-br",
-      "error": "MilhasBot: HTTP 403",
+      "error": "MilhasBot: fetch failed",
       "missingCodes": [
         "LA",
         "AD",
