@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-20T09:01:52.756Z",
+  "checkedAt": "2026-12-20T10:01:45.755Z",
   "verified": 35,
-  "changed": true,
-  "written": true,
+  "changed": false,
+  "written": false,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -85,7 +85,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -178,7 +178,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -271,7 +271,7 @@
     },
     "omaat": {
       "status": "degraded",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -361,7 +361,7 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
@@ -374,7 +374,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 241544,
+            "bytes": 241587,
             "truncated": false
           }
         },
@@ -400,7 +400,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt3.html",
-            "bytes": 241587,
+            "bytes": 241630,
             "truncated": false
           }
         }
@@ -414,7 +414,7 @@
     },
     "milhasbot-smiles": {
       "status": "failed",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "selectedAttempt": 3,
       "attempts": [
@@ -456,7 +456,7 @@
     },
     "milhasbot-br": {
       "status": "failed",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "selectedAttempt": 3,
       "attempts": [
@@ -506,7 +506,7 @@
     },
     "accor-ecb": {
       "status": "ok",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 1,
       "attempts": [
@@ -528,7 +528,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-20T09:01:52.756Z",
+        "checkedAt": "2026-12-20T10:01:45.755Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -543,7 +543,7 @@
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-20T09:01:52.756Z",
+      "checkedAt": "2026-12-20T10:01:45.755Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
