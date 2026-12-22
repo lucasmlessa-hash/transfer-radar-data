@@ -1,13 +1,13 @@
 {
   "ok": false,
-  "checkedAt": "2026-12-21T10:01:52.625Z",
+  "checkedAt": "2026-12-22T09:01:56.317Z",
   "verified": 38,
-  "changed": false,
-  "written": false,
+  "changed": true,
+  "written": true,
   "sources": {
     "fm": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://frequentmiler.com/reasonable-redemption-values-rrvs/",
       "selectedAttempt": 1,
       "attempts": [
@@ -85,7 +85,7 @@
     },
     "tpg": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://thepointsguy.com/loyalty-programs/monthly-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -178,7 +178,7 @@
     },
     "upgraded-points": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://upgradedpoints.com/travel/points-and-miles-valuations/",
       "selectedAttempt": 1,
       "attempts": [
@@ -271,7 +271,7 @@
     },
     "omaat": {
       "status": "degraded",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://onemileatatime.com/guides/value-miles-points/",
       "selectedAttempt": 1,
       "attempts": [
@@ -361,7 +361,7 @@
     },
     "points-frog-copa": {
       "status": "degraded",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://www.pointsfrog.com/points-value/connectmiles",
       "selectedAttempt": 3,
       "attempts": [
@@ -374,7 +374,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt1.html",
-            "bytes": 241587,
+            "bytes": 240414,
             "truncated": false
           }
         },
@@ -387,7 +387,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt2.html",
-            "bytes": 241544,
+            "bytes": 240411,
             "truncated": false
           }
         },
@@ -400,7 +400,7 @@
           ],
           "htmlCapture": {
             "file": "points-frog-copa-attempt3.html",
-            "bytes": 241544,
+            "bytes": 240411,
             "truncated": false
           }
         }
@@ -414,7 +414,7 @@
     },
     "milhasbot-smiles": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
       "selectedAttempt": 1,
       "attempts": [
@@ -436,7 +436,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-21T10:01:52.625Z",
+        "checkedAt": "2026-12-22T09:01:56.317Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/smiles/",
           "month": "2026-12",
@@ -446,16 +446,16 @@
           ]
         },
         "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-16-2026%27&%40dataFinalCotacao=%2712-21-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-18",
-          "timestampBrasilia": "2026-12-18 13:04:25.465995",
-          "brlPerUsd": 5.6807
+          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-17-2026%27&%40dataFinalCotacao=%2712-22-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
+          "date": "2026-12-21",
+          "timestampBrasilia": "2026-12-21 13:03:25.727464",
+          "brlPerUsd": 5.6759
         }
       }
     },
     "milhasbot-br": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://www.milhasbot.com.br/valores-do-milheiro/",
       "selectedAttempt": 1,
       "attempts": [
@@ -483,7 +483,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-21T10:01:52.625Z",
+        "checkedAt": "2026-12-22T09:01:56.317Z",
         "editorial": {
           "url": "https://www.milhasbot.com.br/valores-do-milheiro/",
           "month": "2026-12",
@@ -503,16 +503,16 @@
           }
         },
         "fx": {
-          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-16-2026%27&%40dataFinalCotacao=%2712-21-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
-          "date": "2026-12-18",
-          "timestampBrasilia": "2026-12-18 13:04:25.465995",
-          "brlPerUsd": 5.6807
+          "url": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?%40dataInicial=%2712-17-2026%27&%40dataFinalCotacao=%2712-22-2026%27&%24format=json&%24select=cotacaoVenda%2CdataHoraCotacao",
+          "date": "2026-12-21",
+          "timestampBrasilia": "2026-12-21 13:03:25.727464",
+          "brlPerUsd": 5.6759
         }
       }
     },
     "accor-ecb": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
       "selectedAttempt": 1,
       "attempts": [
@@ -534,7 +534,7 @@
       "rejectedCodes": [],
       "missingCodes": [],
       "evidence": {
-        "checkedAt": "2026-12-21T10:01:52.625Z",
+        "checkedAt": "2026-12-22T09:01:56.317Z",
         "redemption": {
           "url": "https://all.accor.com/loyalty-program/use/booking-with-points/index.en.shtml",
           "points": 1000,
@@ -542,14 +542,14 @@
         },
         "fx": {
           "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?format=jsondata&lastNObservations=1",
-          "date": "2026-12-18",
-          "usdPerEur": 1.0704
+          "date": "2026-12-21",
+          "usdPerEur": 1.0707
         }
       }
     },
     "points-frog-airlines": {
       "status": "ok",
-      "checkedAt": "2026-12-21T10:01:52.625Z",
+      "checkedAt": "2026-12-22T09:01:56.317Z",
       "source": "https://www.pointsfrog.com/best-points-programs/airline-miles",
       "selectedAttempt": 1,
       "attempts": [
@@ -659,7 +659,28 @@
       "missingCodes": []
     }
   },
-  "changes": [],
+  "changes": [
+    {
+      "code": "LA",
+      "before": 0.475294,
+      "after": 0.475695
+    },
+    {
+      "code": "AD",
+      "before": 0.299259,
+      "after": 0.299512
+    },
+    {
+      "code": "TP",
+      "before": 0.576035,
+      "after": 0.576183
+    },
+    {
+      "code": "ACCOR",
+      "before": 2.1408,
+      "after": 2.1414
+    }
+  ],
   "failures": [
     {
       "source": "omaat",
